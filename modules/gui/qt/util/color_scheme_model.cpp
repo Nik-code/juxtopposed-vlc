@@ -22,7 +22,7 @@
 
 ColorSchemeModel::ColorSchemeModel(QObject* parent)
     : QAbstractListModel(parent)
-    , m_list {{qtr("System"), ColorScheme::System}, {qtr("Day"), ColorScheme::Day}, {qtr("Night"), ColorScheme::Night}}
+    , m_list {{qtr("Auto"), ColorScheme::System}, {qtr("Oat"), ColorScheme::Day}, {qtr("Sumi"), ColorScheme::Night}}
     , m_currentIndex {0}
 {
 }

@@ -7,7 +7,7 @@ C.Dialog {
     id: root
     property real scaleFactor: 1
     property bool lightTheme: false
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     readonly property RedesignTheme theme: RedesignTheme { scaleFactor: root.scaleFactor; lightTheme: root.lightTheme; accentColor: root.accentColor }
     property int requestId: 0
     property bool subtitles: true

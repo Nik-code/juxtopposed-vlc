@@ -72,7 +72,7 @@ C.ComboBox {
         event.accepted = true
     }
     signal aboutToOpen()
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property color labelColor: theme.foreground
     readonly property RedesignTheme theme: RedesignTheme { scaleFactor: root.scaleFactor; lightTheme: root.lightTheme; accentColor: root.accentColor }
     implicitHeight: theme.dp(34)
@@ -85,7 +85,7 @@ C.ComboBox {
         verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight
     }
     background: Rectangle {
-        radius: root.theme.dp(6); color: root.lightTheme ? root.theme.background : "#191919"
+        radius: root.theme.dp(6); color: root.lightTheme ? root.theme.background : "#1c1b18"
         border.width: root.theme.dp(2)
         border.color: root.visualFocus ? root.theme.accent : root.theme.field
     }
@@ -160,7 +160,7 @@ C.ComboBox {
             x: root.theme.dp(2); y: root.theme.dp(2)
             width: parent.width - root.theme.dp(4); height: parent.height - root.theme.dp(2)
             radius: root.theme.dp(4)
-            color: !parent.highlighted ? "transparent" : root.lightTheme ? root.theme.hover : "#1f1f1f"
+            color: !parent.highlighted ? "transparent" : root.lightTheme ? root.theme.hover : "#22211d"
         }
     }
     popup: C.Popup {
@@ -180,7 +180,7 @@ C.ComboBox {
         }
         background: Rectangle {
             id: surface
-            readonly property color fill: root.lightTheme ? root.theme.background : "#191919"
+            readonly property color fill: root.lightTheme ? root.theme.background : "#1c1b18"
             color: Qt.rgba(fill.r, fill.g, fill.b, root.theme.floatingOpacity)
             radius: root.theme.dp(6)
             Loader {

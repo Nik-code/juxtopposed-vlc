@@ -36,13 +36,13 @@ C.ToolTip {
         text: tip.text
         textFormat: tip.contentTextFormat
         font: tip.font
-        color: tip.theme ? tip.theme.bright : "#e5e5e5"
+        color: tip.theme ? tip.theme.bright : "#ebebdf"
         wrapMode: Text.Wrap
     }
     background: Rectangle {
         radius: 6 * tip.s
-        color: tip.theme ? tip.theme.panel : "#101010"
+        color: tip.theme ? tip.theme.panel : "#131311"
         border.width: 1
-        border.color: tip.theme ? tip.theme.border : "#292929"
+        border.color: tip.theme ? tip.theme.border : "#2e2d29"
     }
 }

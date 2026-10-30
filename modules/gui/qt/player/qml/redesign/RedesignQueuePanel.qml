@@ -10,7 +10,7 @@ Item {
     id: root
     Component.onCompleted: console.debug("Play queue panel ready")
     property real scaleFactor: 1
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property bool lightTheme: false
     property Component videoBackdropContent
     property int tab: 0
@@ -79,7 +79,7 @@ Item {
                         topPadding: 0; bottomPadding: theme.dp(2)
                         selectedForeground: theme.foreground
                         selectedIconForeground: theme.playerLabel
-                        iconForeground: root.lightTheme ? Qt.lighter(theme.foreground, 1.5) : "#404040"
+                        iconForeground: root.lightTheme ? Qt.lighter(theme.foreground, 1.5) : "#4a4942"
                         iconDetailColor: selected ? theme.menuAccent : iconForeground
                         foreground: root.lightTheme ? Qt.lighter(theme.foreground, 1.5) : theme.playerLabel
                         background: Rectangle { color: parent.hovered ? theme.hover : "transparent"; radius: theme.dp(6) }

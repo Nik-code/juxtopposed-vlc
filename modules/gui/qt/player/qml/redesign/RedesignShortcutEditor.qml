@@ -6,7 +6,7 @@ C.Popup {
     id: root
     popupType: C.Popup.Item
     property real scaleFactor: 1
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property Component videoBackdropContent
     property bool lightTheme: false
     property var shortcuts: []
@@ -74,10 +74,10 @@ C.Popup {
                 leftPadding: theme.dp(42); rightPadding: theme.dp(10)
                 topPadding: theme.dp(6.5); bottomPadding: theme.dp(5.5)
                 placeholderText: qsTr("Search Keyboard Shortcuts…"); Accessible.name: placeholderText
-                color: theme.foreground; placeholderTextColor: root.lightTheme ? theme.foreground : "#404040"
+                color: theme.foreground; placeholderTextColor: root.lightTheme ? theme.foreground : "#4a4942"
                 font.pixelSize: theme.dp(14); selectByMouse: true
                 background: Rectangle {
-                    radius: theme.dp(6); color: root.lightTheme ? theme.field : "#151515"
+                    radius: theme.dp(6); color: root.lightTheme ? theme.field : "#181715"
                     border.color: search.activeFocus ? theme.accent : "transparent"
                 }
                 RedesignIcon {
@@ -96,7 +96,7 @@ C.Popup {
                 model: [qsTr("All Fields"), qsTr("Action"), qsTr("Hotkey"), qsTr("Global Hotkey")]
                 Accessible.name: qsTr("Search fields")
                 background: Rectangle {
-                    radius: theme.dp(6); color: root.lightTheme ? theme.field : "#151515"
+                    radius: theme.dp(6); color: root.lightTheme ? theme.field : "#181715"
                     border.color: filter.visualFocus ? theme.accent : "transparent"
                 }
             }
@@ -111,7 +111,7 @@ C.Popup {
         }
         RedesignSeparator {
             x: theme.dp(20); y: theme.dp(161); width: parent.width - theme.dp(40); z: 1
-            scaleFactor: root.scaleFactor; color: root.lightTheme ? theme.border : "#222222"
+            scaleFactor: root.scaleFactor; color: root.lightTheme ? theme.border : "#262521"
         }
         ListView {
             id: list
@@ -134,7 +134,7 @@ C.Popup {
                     RedesignSeparator {
                         visible: row.index > 0
                         width: parent.width; scaleFactor: root.scaleFactor
-                        color: root.lightTheme ? theme.border : "#222222"
+                        color: root.lightTheme ? theme.border : "#262521"
                     }
                     Text {
                         y: theme.dp(20); height: theme.dp(30); width: parent.width
@@ -214,7 +214,7 @@ C.Popup {
                 horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                 elide: Text.ElideRight; leftPadding: theme.dp(26); rightPadding: theme.dp(26)
             }
-            RedesignIcon { anchors.right: parent.right; anchors.rightMargin: theme.dp(5); anchors.verticalCenter: parent.verticalCenter; width: theme.dp(24); height: width; name: "edit"; color: root.lightTheme ? theme.foreground : "#404040"; visible: !clear.visible }
+            RedesignIcon { anchors.right: parent.right; anchors.rightMargin: theme.dp(5); anchors.verticalCenter: parent.verticalCenter; width: theme.dp(24); height: width; name: "edit"; color: root.lightTheme ? theme.foreground : "#4a4942"; visible: !clear.visible }
             RedesignButton {
                 id: clear
                 objectName: "shortcutClear"

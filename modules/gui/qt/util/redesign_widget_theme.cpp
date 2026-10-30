@@ -33,12 +33,12 @@ void applyRedesignWidgetTheme(QWidget* widget, MainCtx* ctx)
         const auto scheme = ctx->getColorScheme()->currentScheme();
         const bool light = scheme == ColorSchemeModel::Day ||
             (scheme == ColorSchemeModel::System && qApp->styleHints()->colorScheme() == Qt::ColorScheme::Light);
-        const QString background = light ? "#acacac" : "#1b1b1b";
-        const QString field = light ? "#dedede" : "#090909";
-        const QString foreground = light ? "#404040" : "#8f8f8f";
-        const QString bright = light ? "#2e2e2e" : "#e5e5e5";
-        const QString border = light ? "#969696" : "#292929";
-        const QString hover = light ? "#d5d5d5" : "#292929";
+        const QString background = light ? "#e1dfd1" : "#1c1b18";
+        const QString field = light ? "#f4f3ec" : "#100f0e";
+        const QString foreground = light ? "#4a4942" : "#9c9a8e";
+        const QString bright = light ? "#1a1a17" : "#ebebdf";
+        const QString border = light ? "#c9c7b9" : "#2e2d29";
+        const QString hover = light ? "#d6d4c5" : "#2e2d29";
         const auto accent = ctx->redesignAccent().name();
         const auto dp = [ctx](int value) { return qRound(value * ctx->getIntfScaleFactor()); };
         // Stylesheet heights exclude padding and the two one-pixel borders.
@@ -53,7 +53,7 @@ void applyRedesignWidgetTheme(QWidget* widget, MainCtx* ctx)
         colors.setColor(QPalette::Button, QColor(field));
         colors.setColor(QPalette::ButtonText, QColor(foreground));
         colors.setColor(QPalette::Highlight, QColor(accent));
-        colors.setColor(QPalette::HighlightedText, QColor("#161616"));
+        colors.setColor(QPalette::HighlightedText, QColor("#191815"));
         const QColor linkColor = light ? ctx->redesignAccent().darker(200) : ctx->redesignAccent();
         colors.setColor(QPalette::Link, linkColor);
         colors.setColor(QPalette::LinkVisited, linkColor);
@@ -143,7 +143,7 @@ void applyRedesignWidgetTheme(QWidget* widget, MainCtx* ctx)
             "QWidget#redesignOpenMedia QGroupBox { border: 1px solid %6; border-radius: %16px; margin-top: %15px; padding: %14px; }"
             "QWidget#redesignOpenMedia QGroupBox::title { subcontrol-origin: margin; left: %14px; padding: 0 %16px; }"
             "QWidget#redesignOpenMedia QFrame[frameShape=\"HLine\"] { border: none; background: %6; min-height: 1px; max-height: 1px; }"
-            "QWidget#redesignOpenMedia QToolButton#playButton { background: %7; color: #161616; min-height: %17px; padding: %16px %11px %16px %15px; border-radius: %16px; }"
+            "QWidget#redesignOpenMedia QToolButton#playButton { background: %7; color: #191815; min-height: %17px; padding: %16px %11px %16px %15px; border-radius: %16px; }"
             "QWidget#redesignOpenMedia QToolButton#playButton:disabled { background: %8; color: %2; }"
             "QWidget#redesignOpenMedia QToolButton#playButton::menu-button { subcontrol-origin: border; subcontrol-position: top right; width: %11px; border-left: 1px solid %6; background: %7; }"
             "QWidget#redesignOpenMedia QToolButton#playButton::menu-arrow { image: url(:/icons/chevron-down-light.svg); width: %1px; height: %1px; }"
@@ -157,10 +157,10 @@ void applyRedesignWidgetTheme(QWidget* widget, MainCtx* ctx)
             "QWidget#redesignProgramGuide QPushButton#guideZoomIn, QWidget#redesignProgramGuide QPushButton#guideZoomOut { padding: %16px 0; }"
             "QWidget#redesignPodcasts QListWidget::item { padding: %14px; }"
             "QWidget#redesignFingerprint QListWidget::item { padding: %14px; border-radius: %16px; }"
-            "QWidget#redesignFingerprint QListWidget::item:selected { background: %7; color: #161616; }"
+            "QWidget#redesignFingerprint QListWidget::item:selected { background: %7; color: #191815; }"
             "QWidget#redesignFingerprint QProgressBar { background: %4; border: none; border-radius: %18px; }"
             "QWidget#redesignFingerprint QProgressBar::chunk { background: %7; border-radius: %18px; }"
-            "QLineEdit, QTextEdit, QPlainTextEdit, QComboBox, QAbstractSpinBox, QAbstractItemView { background: %4; alternate-background-color: %3; color: %5; border: 1px solid %6; border-radius: 4px; padding: 5px; selection-background-color: %7; selection-color: #161616; }"
+            "QLineEdit, QTextEdit, QPlainTextEdit, QComboBox, QAbstractSpinBox, QAbstractItemView { background: %4; alternate-background-color: %3; color: %5; border: 1px solid %6; border-radius: 4px; padding: 5px; selection-background-color: %7; selection-color: #191815; }"
             "QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus, QAbstractSpinBox:focus { border-color: %7; }"
             "QAbstractSpinBox { min-height: %9px; }"
             "QAbstractSpinBox::up-button, QAbstractSpinBox::down-button { background: transparent; border: none; }"
@@ -184,8 +184,8 @@ void applyRedesignWidgetTheme(QWidget* widget, MainCtx* ctx)
             "QToolButton::menu-button:hover { background: %8; }"
             "QPushButton:hover { background: %8; }"
             "QPushButton:focus { border-color: %7; }"
-            "QPushButton:pressed { background: %7; color: #161616; }"
-            "QPushButton#saveMetadataButton, QPushButton[redesignPrimary=\"true\"] { background: %7; color: #161616; }"
+            "QPushButton:pressed { background: %7; color: #191815; }"
+            "QPushButton#saveMetadataButton, QPushButton[redesignPrimary=\"true\"] { background: %7; color: #191815; }"
             "QPushButton#saveMetadataButton:hover { border-color: %5; }"
             "QPushButton#saveMetadataButton:disabled, QPushButton[redesignPrimary=\"true\"]:disabled { background: %8; color: %2; }"
             "QWidget:disabled { color: %6; }"

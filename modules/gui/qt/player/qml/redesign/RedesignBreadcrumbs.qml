@@ -5,12 +5,12 @@ import QtQuick.Controls.Basic as C
 C.Control {
     id: root
     property real scaleFactor: 1
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property bool lightTheme: false
     property Component videoBackdropContent
     property bool boldCurrent: false
     property var entries: []
-    readonly property color separatorColor: lightTheme ? theme.foreground : "#404040"
+    readonly property color separatorColor: lightTheme ? theme.foreground : "#4a4942"
     signal activated(int index)
     readonly property RedesignTheme theme: RedesignTheme { scaleFactor: root.scaleFactor; lightTheme: root.lightTheme; accentColor: root.accentColor }
     readonly property real separatorWidth: theme.dp(20)

@@ -7,7 +7,7 @@ C.Popup {
     popupType: C.Popup.Item
     property real scaleFactor: 1
     property bool lightTheme: false
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property Component videoBackdropContent
     readonly property RedesignTheme theme: RedesignTheme {
         scaleFactor: root.scaleFactor; lightTheme: root.lightTheme; accentColor: root.accentColor
@@ -23,7 +23,7 @@ C.Popup {
     background: RedesignDialogSurface {
         objectName: "preferencesWindowSurface"
         theme: root.theme
-        fill: root.lightTheme ? root.theme.panel : "#0e0e0e"
+        fill: root.lightTheme ? root.theme.panel : "#121210"
         videoBackdropContent: root.videoBackdropContent
     }
     contentItem: Item { Keys.onEscapePressed: root.dismissRequested() }

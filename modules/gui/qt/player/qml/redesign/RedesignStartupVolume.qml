@@ -8,7 +8,7 @@ Rectangle {
     required property var backend
     property real scaleFactor: 1
     property bool lightTheme: false
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     readonly property bool remember: { backend.revision; return !!backend.value("volume-save") }
     readonly property int startupVolume: { backend.revision; return Number(backend.value("redesign-startup-volume")) }
     onRememberChanged: if (remember) {
@@ -29,12 +29,12 @@ Rectangle {
             selected: root.remember
             Accessible.role: Accessible.RadioButton
             Accessible.checkable: true; Accessible.checked: selected
-            background: Rectangle { color: parent.selected ? theme.progress : root.lightTheme ? theme.background : "#191919"; radius: theme.dp(4); border.color: parent.visualFocus ? theme.accent : theme.field }
+            background: Rectangle { color: parent.selected ? theme.progress : root.lightTheme ? theme.background : "#1c1b18"; radius: theme.dp(4); border.color: parent.visualFocus ? theme.accent : theme.field }
             onClicked: root.backend.stage("volume-save", true)
         }
         Rectangle {
             Layout.fillWidth: true; Layout.preferredHeight: theme.dp(36)
-            color: root.remember ? root.lightTheme ? theme.background : "#191919" : theme.progress; radius: theme.dp(4)
+            color: root.remember ? root.lightTheme ? theme.background : "#1c1b18" : theme.progress; radius: theme.dp(4)
             RowLayout {
                 anchors.fill: parent
                 spacing: 0

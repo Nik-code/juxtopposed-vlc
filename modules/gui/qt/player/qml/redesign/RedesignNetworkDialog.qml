@@ -7,7 +7,7 @@ C.Dialog {
     popupType: C.Popup.Item
     property real scaleFactor: 1
     property bool lightTheme: false
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property Component videoBackdropContent
     property bool busy: false
     property bool canSavePlaylist: true
@@ -116,7 +116,7 @@ C.Dialog {
                     id: urlsField
                     objectName: "networkUrlsField"
                     placeholderText: qsTr("e.g., https://www.example.com/stream.avi")
-                    color: root.theme.settingsHeading; placeholderTextColor: root.lightTheme ? root.theme.foreground : "#404040"
+                    color: root.theme.settingsHeading; placeholderTextColor: root.lightTheme ? root.theme.foreground : "#4a4942"
                     selectionColor: root.theme.accent; selectedTextColor: root.theme.field
                     font.pixelSize: root.theme.dp(14); padding: root.theme.dp(14)
                     leftPadding: root.theme.dp(14); topPadding: root.theme.dp(10.5)
@@ -124,7 +124,7 @@ C.Dialog {
                     selectByMouse: true; readOnly: root.busy
                     Accessible.name: qsTr("Network URLs")
                     onActiveFocusChanged: if (activeFocus) root.revealFocusedField()
-                    background: Rectangle { color: root.theme.field; radius: root.theme.dp(6); border.width: root.theme.dp(2); border.color: urlsField.activeFocus ? root.theme.accent : root.lightTheme ? root.theme.border : "#191919" }
+                    background: Rectangle { color: root.theme.field; radius: root.theme.dp(6); border.width: root.theme.dp(2); border.color: urlsField.activeFocus ? root.theme.accent : root.lightTheme ? root.theme.border : "#1c1b18" }
                 }
             }
             Text {
@@ -138,7 +138,7 @@ C.Dialog {
             RedesignSeparator {
                 x: root.theme.dp(20); width: parent.width - root.theme.dp(40)
                 scaleFactor: root.scaleFactor
-                color: root.lightTheme ? root.theme.border : "#222222"
+                color: root.lightTheme ? root.theme.border : "#262521"
             }
             Item {
                 width: parent.width; height: Math.max(root.theme.dp(99), nameHelp.y + nameHelp.height + root.theme.dp(23))
@@ -170,7 +170,7 @@ C.Dialog {
                 objectName: "networkPlaylistNameField"
                 x: root.theme.dp(20); width: parent.width - root.theme.dp(40); height: root.theme.dp(37)
                 placeholderText: qsTr("e.g., Favorite TV Channels")
-                color: root.theme.settingsHeading; placeholderTextColor: root.lightTheme ? root.theme.foreground : "#404040"
+                color: root.theme.settingsHeading; placeholderTextColor: root.lightTheme ? root.theme.foreground : "#4a4942"
                 selectionColor: root.theme.accent; selectedTextColor: root.theme.field
                 font.pixelSize: root.theme.dp(14); leftPadding: root.theme.dp(14)
                 topPadding: root.theme.dp(6.5); bottomPadding: root.theme.dp(5.5)
@@ -179,7 +179,7 @@ C.Dialog {
                 readOnly: root.busy; selectByMouse: true
                 Accessible.name: qsTr("Playlist name")
                 onActiveFocusChanged: if (activeFocus) root.revealFocusedField()
-                background: Rectangle { color: root.theme.field; radius: root.theme.dp(6); border.width: root.theme.dp(2); border.color: nameField.activeFocus ? root.theme.accent : root.lightTheme ? root.theme.border : "#191919" }
+                background: Rectangle { color: root.theme.field; radius: root.theme.dp(6); border.width: root.theme.dp(2); border.color: nameField.activeFocus ? root.theme.accent : root.lightTheme ? root.theme.border : "#1c1b18" }
                 onAccepted: root.submit()
             }
             Item { width: 1; height: root.theme.dp(20) }

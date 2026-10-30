@@ -6,7 +6,7 @@ import QtQuick.Templates as T
 RowLayout {
     id: root
     property real scaleFactor: 1
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property bool lightTheme: false
     property string label
     property color labelColor: theme.foreground
@@ -49,12 +49,12 @@ RowLayout {
                 visible: !toggle.checked
                 x: root.theme.dp(32); y: root.theme.dp(3)
                 width: parent.width - x - root.theme.dp(3); height: parent.height - root.theme.dp(6)
-                radius: root.theme.dp(3); color: root.lightTheme ? root.theme.background : "#191919"
+                radius: root.theme.dp(3); color: root.lightTheme ? root.theme.background : "#1c1b18"
             }
             Rectangle {
                 x: toggle.checked ? parent.width - width - root.theme.dp(3) : root.theme.dp(3)
                 y: root.theme.dp(3); width: root.theme.dp(26); height: parent.height - root.theme.dp(6)
-                radius: root.theme.dp(3); color: toggle.checked ? root.theme.accent : "#404040"
+                radius: root.theme.dp(3); color: toggle.checked ? root.theme.accent : "#4a4942"
             }
             Text {
                 id: stateText

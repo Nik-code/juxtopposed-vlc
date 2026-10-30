@@ -6,7 +6,7 @@ import QtQml.Models
 RowLayout {
     id: root
     property real scaleFactor: 1
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property bool lightTheme: false
     property string label
     property color labelColor: theme.foreground

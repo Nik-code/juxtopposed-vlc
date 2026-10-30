@@ -6,7 +6,7 @@ import QtQuick.Controls.Basic as C
 T.Slider {
     id: root
     property real scaleFactor: 1
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property bool lightTheme: false
     property var timeForPosition: function(position) { return "" }
     property bool previewEnabled: false
@@ -214,7 +214,7 @@ T.Slider {
                 width: root.theme.dp(2)
                 height: Math.min(waveform.height, Math.max(root.theme.dp(2), modelData * root.theme.dp(14)))
                 y: (waveform.height - height) / 2
-                color: played ? root.theme.menuAccent : root.lightTheme ? root.theme.border : "#404040"
+                color: played ? root.theme.menuAccent : root.lightTheme ? root.theme.border : "#4a4942"
                 radius: root.theme.dp(1)
             }
         }

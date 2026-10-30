@@ -6,7 +6,7 @@ import QtQuick.Controls.Basic as C
 FocusScope {
     id: root
     property real scaleFactor: 1
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property bool lightTheme: false
     property var chaptersModel
     property alias currentIndex: list.currentIndex

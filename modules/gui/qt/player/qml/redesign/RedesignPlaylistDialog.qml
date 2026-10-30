@@ -8,7 +8,7 @@ C.Dialog {
     popupType: C.Popup.Item
     property real scaleFactor: 1
     property bool lightTheme: false
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property Component videoBackdropContent
     property bool busy: false
     property string errorMessage: ""
@@ -139,14 +139,14 @@ C.Dialog {
                         width: parent.width; height: root.theme.dp(37)
                         y: Math.max(root.theme.dp(102), detailsHelp.y + detailsHelp.height + root.theme.dp(23))
                         placeholderText: qsTr("e.g., Favorite Videos")
-                        color: root.theme.settingsHeading; placeholderTextColor: root.lightTheme ? root.theme.foreground : "#404040"
+                        color: root.theme.settingsHeading; placeholderTextColor: root.lightTheme ? root.theme.foreground : "#4a4942"
                         selectionColor: root.theme.accent; selectedTextColor: root.theme.field
                         font.pixelSize: root.theme.dp(14); leftPadding: root.theme.dp(14)
                         topPadding: root.theme.dp(6.5); bottomPadding: root.theme.dp(5.5)
                         readOnly: root.busy; selectByMouse: true
                         Accessible.name: qsTr("Playlist name")
                         onActiveFocusChanged: if (activeFocus) root.revealOnFocus(this)
-                        background: Rectangle { color: root.theme.field; radius: root.theme.dp(6); border.width: root.theme.dp(2); border.color: nameField.activeFocus ? root.theme.accent : root.lightTheme ? root.theme.border : "#191919" }
+                        background: Rectangle { color: root.theme.field; radius: root.theme.dp(6); border.width: root.theme.dp(2); border.color: nameField.activeFocus ? root.theme.accent : root.lightTheme ? root.theme.border : "#1c1b18" }
                         onAccepted: root.submit()
                     }
                 }
@@ -155,7 +155,7 @@ C.Dialog {
                     objectName: "playlistCoverBox"
                     x: parent.width - root.theme.dp(132); y: root.theme.dp(29)
                     width: root.theme.dp(112); height: root.theme.dp(112)
-                    Rectangle { anchors.fill: parent; radius: root.theme.dp(6); color: root.theme.field; border.width: root.theme.dp(2); border.color: root.lightTheme ? root.theme.border : "#191919" }
+                    Rectangle { anchors.fill: parent; radius: root.theme.dp(6); color: root.theme.field; border.width: root.theme.dp(2); border.color: root.lightTheme ? root.theme.border : "#1c1b18" }
                     Image {
                         anchors.fill: parent; anchors.margins: root.theme.dp(4)
                         source: root.cover; asynchronous: true; fillMode: Image.PreserveAspectCrop
@@ -169,7 +169,7 @@ C.Dialog {
                         iconName: "add"; text: root.cover.toString().length ? qsTr("Change thumbnail") : qsTr("Add thumbnail")
                         enabled: !root.busy
                         onActiveFocusChanged: if (activeFocus) root.revealOnFocus(this)
-                        background: Rectangle { color: parent.hovered ? root.theme.hover : root.lightTheme ? root.theme.panel : "#161616"; radius: root.theme.dp(5); border.color: parent.visualFocus ? root.theme.accent : "transparent" }
+                        background: Rectangle { color: parent.hovered ? root.theme.hover : root.lightTheme ? root.theme.panel : "#191815"; radius: root.theme.dp(5); border.color: parent.visualFocus ? root.theme.accent : "transparent" }
                         onClicked: root.coverRequested()
                     }
                     RedesignButton {
@@ -186,7 +186,7 @@ C.Dialog {
             RedesignSeparator {
                 x: root.theme.dp(20); width: parent.width - root.theme.dp(40)
                 scaleFactor: root.scaleFactor
-                color: root.lightTheme ? root.theme.border : "#222222"
+                color: root.lightTheme ? root.theme.border : "#262521"
             }
             Item {
                 width: parent.width
@@ -217,7 +217,7 @@ C.Dialog {
                         + '" viewBox="0 0 ' + width / root.scaleFactor + ' ' + height / root.scaleFactor
                         + '"><rect x="1" y="1" width="' + Math.max(0, width / root.scaleFactor - 2)
                         + '" height="' + Math.max(0, height / root.scaleFactor - 2)
-                        + '" rx="5" fill="none" stroke="' + (fileDrop.containsDrag ? root.theme.accent : root.lightTheme ? root.theme.border : "#2d2d2d") + '" stroke-width="2" stroke-dasharray="4 4"/></svg>'
+                        + '" rx="5" fill="none" stroke="' + (fileDrop.containsDrag ? root.theme.accent : root.lightTheme ? root.theme.border : "#31302b") + '" stroke-width="2" stroke-dasharray="4 4"/></svg>'
                 }
                 DropArea {
                     id: fileDrop
@@ -239,7 +239,7 @@ C.Dialog {
                         anchors.horizontalCenter: parent.horizontalCenter; anchors.horizontalCenterOffset: -root.theme.dp(3)
                         y: Math.max(root.theme.dp(73.5) - baselineOffset, root.theme.dp(16))
                         horizontalAlignment: Text.AlignHCenter
-                        text: qsTr("Drop files here or select files."); color: root.lightTheme ? root.theme.foreground : "#404040"
+                        text: qsTr("Drop files here or select files."); color: root.lightTheme ? root.theme.foreground : "#4a4942"
                         font.pixelSize: root.theme.dp(14); wrapMode: Text.WordWrap
                     }
                     RedesignButton {
@@ -250,7 +250,7 @@ C.Dialog {
                         scaleFactor: root.scaleFactor; lightTheme: root.lightTheme; accentColor: root.accentColor
                         iconName: "add"; text: qsTr("Select files"); enabled: !root.busy
                         onActiveFocusChanged: if (activeFocus) root.revealOnFocus(this)
-                        background: Rectangle { color: parent.hovered ? root.theme.hover : root.lightTheme ? root.theme.panel : "#161616"; radius: root.theme.dp(5); border.color: parent.visualFocus ? root.theme.accent : "transparent" }
+                        background: Rectangle { color: parent.hovered ? root.theme.hover : root.lightTheme ? root.theme.panel : "#191815"; radius: root.theme.dp(5); border.color: parent.visualFocus ? root.theme.accent : "transparent" }
                         onClicked: root.filesRequested()
                     }
                 }

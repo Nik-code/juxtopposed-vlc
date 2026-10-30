@@ -7,7 +7,7 @@ FocusScope {
     id: root
     property real scaleFactor: 1
     property bool lightTheme: false
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property var episodesModel
     property var seasons: []
     property int selectedSeason: -1

@@ -370,7 +370,7 @@ Item {
         y: Math.max(root.theme.dp(55), Math.min((parent.height - height) / 2 - root.theme.dp(23), parent.height - root.player.controlsHeight - height - root.theme.dp(15)))
         padding: 0; modal: false; dim: false; focus: true
         closePolicy: root.saving ? C.Popup.NoAutoClose : C.Popup.CloseOnEscape
-        background: RedesignDialogSurface { theme: root.theme; fill: root.theme.lightTheme ? root.theme.panel : "#0e0e0e"; videoBackdropContent: root.videoBackdropContent }
+        background: RedesignDialogSurface { theme: root.theme; fill: root.theme.lightTheme ? root.theme.panel : "#121210"; videoBackdropContent: root.videoBackdropContent }
         onAboutToShow: controlPalette.positionViewAtBeginning()
         onClosed: {
             ++root.generation; root.endDrag(); placement.close()
@@ -460,8 +460,8 @@ Item {
                             anchors.centerIn: parent; width: root.theme.dp(24); height: width
                             name: cell.modelData.paletteIcon || cell.modelData.icon
                             color: {
-                                if (cell.modelData.id === "thumbnail") return root.theme.lightTheme ? "#a3a3a3" : "#303030"
-                                if (cell.modelData.id === "divider") return root.theme.lightTheme ? root.theme.border : "#373737"
+                                if (cell.modelData.id === "thumbnail") return root.theme.lightTheme ? "#aaa89b" : "#34332e"
+                                if (cell.modelData.id === "divider") return root.theme.lightTheme ? root.theme.border : "#3b3a34"
                                 return root.theme.foreground
                             }
                         }

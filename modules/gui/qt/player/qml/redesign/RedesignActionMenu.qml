@@ -6,7 +6,7 @@ import QtQuick.Layouts
 C.Menu {
     id: root
     property real scaleFactor: 1
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property bool lightTheme: false
     property Component videoBackdropContent
     property var entries: []
@@ -58,7 +58,7 @@ C.Menu {
     popupType: C.Popup.Item
     background: Rectangle {
         id: surface
-        readonly property color fill: root.lightTheme ? root.theme.background : "#191919"
+        readonly property color fill: root.lightTheme ? root.theme.background : "#1c1b18"
         color: Qt.rgba(fill.r, fill.g, fill.b, root.theme.floatingOpacity)
         radius: root.theme.dp(10)
         Loader {
@@ -89,7 +89,7 @@ C.Menu {
             checked: root.visible && (root.checkedAction.length > 0 ? modelData.action === root.checkedAction : modelData.checked === true)
             indicator: null
             arrow: null
-            background: Rectangle { radius: root.theme.dp(6); color: !row.highlighted ? "transparent" : root.lightTheme ? root.theme.hover : "#1f1f1f" }
+            background: Rectangle { radius: root.theme.dp(6); color: !row.highlighted ? "transparent" : root.lightTheme ? root.theme.hover : "#22211d" }
             contentItem: RowLayout {
                 spacing: root.theme.dp(10)
                 opacity: row.enabled ? 1 : 0.35

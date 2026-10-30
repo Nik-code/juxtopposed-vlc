@@ -8,7 +8,7 @@ FocusScope {
     id: root
     readonly property RedesignTime timeParser: RedesignTime {}
     property real scaleFactor: 1
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property bool lightTheme: false
     property bool presentationOnly: false
     property string playerLayout: ""
@@ -318,7 +318,7 @@ FocusScope {
             rightMargin: root.libraryExpanded || root.fullscreen ? 0 : theme.dp(10)
         }
         clip: true
-        Rectangle { anchors.fill: parent; color: audioArtwork.ready && audioArtwork.visible ? "transparent" : "black"; radius: theme.dp(10) }
+        Rectangle { anchors.fill: parent; color: audioArtwork.ready && audioArtwork.visible ? "transparent" : root.started || root.hasVideo ? "black" : theme.panel; radius: theme.dp(10) }
         Item {
             id: videoCanvas
             objectName: "redesignVideoCanvas"
@@ -356,7 +356,7 @@ FocusScope {
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: qsTr("Drop a file to start playing")
-                color: "#cccccc"
+                color: theme.bright
                 font.pixelSize: theme.dp(18)
             }
             ChromeButton {
@@ -395,12 +395,12 @@ FocusScope {
                 visible: !root.libraryExpanded
                 horizontalAlignment: Text.AlignHCenter
                 elide: Text.ElideRight
-                color: "#e5e5e5"
+                color: "#ebebdf"
                 font.pixelSize: theme.dp(22)
             }
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: root.artist; color: "#8f8f8f"; font.pixelSize: theme.dp(14)
+                text: root.artist; color: "#9c9a8e"; font.pixelSize: theme.dp(14)
                 visible: !root.libraryExpanded
             }
         }
@@ -432,7 +432,7 @@ FocusScope {
             visible: root.resumeAvailable && !root.minimalView
             Accessible.role: Accessible.Dialog
             Accessible.name: resumeContinueButton.caption
-            color: theme.lightTheme ? theme.panel : "#161616"
+            color: theme.lightTheme ? theme.panel : "#191815"
             radius: theme.dp(16)
             RowLayout {
                 id: resumeRow
@@ -784,7 +784,7 @@ FocusScope {
         objectName: "redesignToolbar"
         anchors.bottom: parent.bottom; width: parent.width; height: root.controlsHeight
         readonly property bool artworkVisible: audioArtwork.visible && audioArtwork.ready
-        readonly property color artworkFill: root.lightTheme ? theme.background : "#191919"
+        readonly property color artworkFill: root.lightTheme ? theme.background : "#1c1b18"
         color: artworkVisible ? Qt.rgba(artworkFill.r, artworkFill.g, artworkFill.b,
             root.chromeOpacity * (theme.transparencyEnabled ? 0.95 : 1))
             : chromeLayout.editing || chrome.custom
@@ -800,13 +800,13 @@ FocusScope {
         }
         Rectangle {
             width: parent.width; height: theme.dp(1)
-            color: root.lightTheme ? theme.border : "#222222"
+            color: root.lightTheme ? theme.border : "#262521"
             visible: toolbar.artworkVisible || root.controlsHeight > theme.dp(54)
         }
         Rectangle {
             y: parent.height - theme.dp(54)
             width: parent.width; height: theme.dp(1)
-            color: root.lightTheme ? theme.border : "#222222"
+            color: root.lightTheme ? theme.border : "#262521"
             visible: root.controlsHeight > theme.dp(54)
         }
         RowLayout {

@@ -13,7 +13,7 @@ ColumnLayout {
     property var presentation: ({})
     property real scaleFactor: 1
     property real compactEditorWidth: 140
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property bool lightTheme: false
     signal actionRequested(string action)
     signal editorResetRequested()
@@ -226,7 +226,7 @@ ColumnLayout {
                         selected: root.displayedValue === modelData.value
                         background: Rectangle {
                             radius: theme.dp(4)
-                            color: parent.selected ? theme.progress : parent.hovered ? theme.hover : root.presentation.inset && !root.lightTheme ? "#191919" : theme.background
+                            color: parent.selected ? theme.progress : parent.hovered ? theme.hover : root.presentation.inset && !root.lightTheme ? "#1c1b18" : theme.background
                             border.width: parent.visualFocus ? 1 : 0; border.color: theme.accent
                         }
                         onClicked: root.commit(modelData.value)
@@ -326,7 +326,7 @@ ColumnLayout {
                 caption: root.description.buttonLabel || ""; text: caption
                 captionFontWeight: root.presentation.fullWidthAction ? Font.DemiBold : Font.Normal
                 foreground: root.description.destructive ? theme.danger : theme.foreground
-                background: Rectangle { radius: theme.dp(6); color: parent.hovered ? theme.hover : root.description.destructive ? theme.dangerBackground : root.lightTheme ? theme.background : "#191919"; border.color: parent.visualFocus ? parent.foreground : "transparent" }
+                background: Rectangle { radius: theme.dp(6); color: parent.hovered ? theme.hover : root.description.destructive ? theme.dangerBackground : root.lightTheme ? theme.background : "#1c1b18"; border.color: parent.visualFocus ? parent.foreground : "transparent" }
                 onClicked: root.actionRequested(root.optionName)
             }
         }
@@ -373,12 +373,12 @@ ColumnLayout {
                         visible: !parent.parent.checked
                         x: theme.dp(32); y: theme.dp(3)
                         width: parent.width - x - theme.dp(3); height: parent.height - theme.dp(6)
-                        radius: theme.dp(3); color: root.lightTheme ? theme.background : "#191919"
+                        radius: theme.dp(3); color: root.lightTheme ? theme.background : "#1c1b18"
                     }
                     Rectangle {
                         x: parent.parent.checked ? parent.width - width - theme.dp(3) : theme.dp(3)
                         y: theme.dp(3); width: theme.dp(26); height: parent.height - theme.dp(6)
-                        radius: theme.dp(3); color: parent.parent.checked ? root.compact ? theme.accent : theme.menuAccent : "#404040"
+                        radius: theme.dp(3); color: parent.parent.checked ? root.compact ? theme.accent : theme.menuAccent : "#4a4942"
                     }
                     Text {
                         id: stateText
@@ -418,9 +418,9 @@ ColumnLayout {
                 leftPadding: theme.dp(root.compact ? 14 : 16)
                 background: Rectangle {
                     radius: theme.dp(6)
-                    color: root.compact ? theme.field : root.lightTheme ? theme.background : "#191919"
+                    color: root.compact ? theme.field : root.lightTheme ? theme.background : "#1c1b18"
                     border.width: theme.dp(2)
-                    border.color: languageCombo.visualFocus ? theme.accent : root.compact ? root.lightTheme ? theme.border : "#191919" : theme.field
+                    border.color: languageCombo.visualFocus ? theme.accent : root.compact ? root.lightTheme ? theme.border : "#1c1b18" : theme.field
                 }
                 anchors.fill: parent; visible: !languageControl.custom
                 scaleFactor: root.scaleFactor; lightTheme: root.lightTheme; accentColor: root.accentColor
@@ -709,10 +709,10 @@ ColumnLayout {
             scaleFactor: root.scaleFactor; lightTheme: root.lightTheme; accentColor: root.accentColor
             readonly property string chosenColor: "#" + Number(root.currentValue).toString(16).padStart(6, "0")
             caption: chosenColor.toUpperCase(); text: qsTr("Select %1").arg(root.label)
-            background: Rectangle { radius: theme.dp(root.compact ? 6 : 4); border.width: root.presentation.flatColorField ? 0 : root.compact ? theme.dp(2) : 1; color: theme.field; border.color: root.compact && !root.lightTheme ? "#191919" : theme.border }
+            background: Rectangle { radius: theme.dp(root.compact ? 6 : 4); border.width: root.presentation.flatColorField ? 0 : root.compact ? theme.dp(2) : 1; color: theme.field; border.color: root.compact && !root.lightTheme ? "#1c1b18" : theme.border }
             contentItem: RowLayout {
                 Text { Layout.fillWidth: true; text: parent.parent.caption; color: theme.foreground; font.pixelSize: theme.dp(14) }
-                Rectangle { objectName: "preferenceColorSwatch"; width: theme.dp(root.presentation.flatColorField || root.compact ? 22 : 20); height: width; color: parent.parent.chosenColor; border.width: root.presentation.flatColorField ? Math.max(color.r, color.g, color.b) > 0.2 ? 0 : 1 : root.compact ? theme.dp(1.5) : 1; border.color: root.presentation.flatColorField && !root.lightTheme ? "#323232" : root.compact ? Qt.rgba(1, 1, 1, .21) : theme.border; radius: theme.dp(2) }
+                Rectangle { objectName: "preferenceColorSwatch"; width: theme.dp(root.presentation.flatColorField || root.compact ? 22 : 20); height: width; color: parent.parent.chosenColor; border.width: root.presentation.flatColorField ? Math.max(color.r, color.g, color.b) > 0.2 ? 0 : 1 : root.compact ? theme.dp(1.5) : 1; border.color: root.presentation.flatColorField && !root.lightTheme ? "#36352f" : root.compact ? Qt.rgba(1, 1, 1, .21) : theme.border; radius: theme.dp(2) }
             }
             onClicked: { const color = root.backend.chooseColor(chosenColor); if (color.length) root.commit(parseInt(color.slice(1), 16)) }
         }
@@ -755,7 +755,7 @@ ColumnLayout {
             background: Rectangle {
                 radius: theme.dp(6); color: theme.field
                 border.width: theme.dp(2)
-                border.color: trackField.activeFocus ? theme.accent : root.lightTheme ? theme.border : "#191919"
+                border.color: trackField.activeFocus ? theme.accent : root.lightTheme ? theme.border : "#1c1b18"
             }
             Accessible.name: root.label
             onValueModified: root.commit(value)
@@ -795,7 +795,7 @@ ColumnLayout {
                     anchors.leftMargin: -theme.dp(root.presentation.fieldOutset || 0)
                     anchors.rightMargin: -theme.dp(root.presentation.fieldOutset || 0)
                     radius: theme.dp(root.presentation.fieldRadius || 6); border.width: theme.dp(2); color: theme.field
-                    border.color: field.invalid ? "#e56b6b" : field.activeFocus ? theme.accent : !root.lightTheme ? "#191919" : theme.border
+                    border.color: field.invalid ? "#e56b6b" : field.activeFocus ? theme.accent : !root.lightTheme ? "#1c1b18" : theme.border
                 }
                 onEditingFinished: {
                     if (!root.editorEnabled) return
@@ -825,7 +825,7 @@ ColumnLayout {
                 Layout.preferredHeight: theme.dp(32)
                 scaleFactor: root.scaleFactor; lightTheme: root.lightTheme; accentColor: root.accentColor
                 filled: true; captionFontWeight: Font.DemiBold
-                background: Rectangle { radius: theme.dp(6); color: parent.hovered ? theme.hover : root.lightTheme ? theme.background : "#191919"; border.width: parent.visualFocus ? 1 : 0; border.color: theme.accent }
+                background: Rectangle { radius: theme.dp(6); color: parent.hovered ? theme.hover : root.lightTheme ? theme.background : "#1c1b18"; border.width: parent.visualFocus ? 1 : 0; border.color: theme.accent }
                 caption: qsTr("Browse"); text: caption
                 onClicked: { const path = root.backend.choosePath(root.optionName); if (path.length) root.commit(path) }
             }

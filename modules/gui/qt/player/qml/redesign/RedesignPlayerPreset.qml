@@ -9,7 +9,7 @@ Item {
     required property var backend
     property real scaleFactor: 1
     property bool lightTheme: false
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property Component videoBackdropContent
     property bool selectorVisible: true
     property bool applicationProfile: false
@@ -136,7 +136,7 @@ Item {
                     x: root.theme.dp(1); y: x
                     width: row.width - 2 * x; height: row.height - 2 * y
                     radius: root.theme.dp(4)
-                    color: row.highlighted ? root.lightTheme ? root.theme.hover : "#1f1f1f" : "transparent"
+                    color: row.highlighted ? root.lightTheme ? root.theme.hover : "#22211d" : "transparent"
                 }
                 contentItem: RowLayout {
                     spacing: root.theme.dp(10)
@@ -183,7 +183,7 @@ Item {
                 event.accepted = true
             }
             contentItem: Text { text: actionItem.text; color: root.theme.foreground; font.pixelSize: root.theme.dp(14); verticalAlignment: Text.AlignVCenter; leftPadding: root.theme.dp(root.theme.compactMenus ? 8 : 48); topPadding: root.theme.dp(root.theme.compactMenus ? 0 : 1) }
-            background: Rectangle { color: !actionItem.highlighted ? "transparent" : root.lightTheme ? root.theme.hover : "#1f1f1f"; radius: root.theme.dp(6) }
+            background: Rectangle { color: !actionItem.highlighted ? "transparent" : root.lightTheme ? root.theme.hover : "#22211d"; radius: root.theme.dp(6) }
         }
         C.Action { text: qsTr("Rename"); onTriggered: root.namePreset("rename", root.contextId, root.contextName) }
         C.Action { text: qsTr("Duplicate"); onTriggered: root.namePreset("duplicate", root.contextId, root.contextName) }
@@ -205,7 +205,7 @@ Item {
         id: menuSurface
         property real cornerRadius
         property bool shown
-        readonly property color fill: root.lightTheme ? root.theme.background : "#191919"
+        readonly property color fill: root.lightTheme ? root.theme.background : "#1c1b18"
         color: Qt.rgba(fill.r, fill.g, fill.b, root.theme.floatingOpacity)
         radius: cornerRadius
         Loader {

@@ -4,7 +4,7 @@ import QtQuick
 Item {
     id: root
     property real scaleFactor: 1
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property bool lightTheme: false
     property url source
     property string iconName: "video"
@@ -20,7 +20,7 @@ Item {
     property bool roundProgress: true
     property bool showPlaceholderBackground: true
     property color surroundColor: theme.panel
-    property color placeholderColor: lightTheme ? theme.field : iconName === "folder" ? "#222222" : "#171717"
+    property color placeholderColor: lightTheme ? theme.field : iconName === "folder" ? "#262521" : "#1a1916"
     readonly property RedesignTheme theme: RedesignTheme { scaleFactor: root.scaleFactor; lightTheme: root.lightTheme; accentColor: root.accentColor }
     clip: true
     Rectangle {

@@ -5,7 +5,7 @@ import QtQuick.Layouts
 Rectangle {
     id: root
     property real scaleFactor: 1
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property bool lightTheme: false
     property bool playing: false
     property bool started: false
@@ -31,7 +31,7 @@ Rectangle {
     property real draggedX: 0
     property real draggedY: 0
     property real minimumY: theme.dp(46)
-    readonly property color metadataColor: lightTheme ? theme.foreground : "#969696"
+    readonly property color metadataColor: lightTheme ? theme.foreground : "#a09e91"
     readonly property alias videoArea: videoHost
     readonly property real seekY: seek.y
     readonly property RedesignTheme theme: RedesignTheme { scaleFactor: root.scaleFactor; lightTheme: root.lightTheme; accentColor: root.accentColor }

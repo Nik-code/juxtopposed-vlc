@@ -8,7 +8,7 @@ C.Dialog {
     popupType: C.Popup.Item
     property real scaleFactor: 1
     property bool lightTheme: false
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property Component videoBackdropContent
     property var playlistModel
     property Item scrollFocusItem
@@ -77,13 +77,13 @@ C.Dialog {
     }
     component PlaylistField: C.TextField {
         enabled: !root.busy; selectByMouse: true
-        color: root.theme.settingsHeading; placeholderTextColor: root.lightTheme ? root.theme.foreground : "#404040"
+        color: root.theme.settingsHeading; placeholderTextColor: root.lightTheme ? root.theme.foreground : "#4a4942"
         selectionColor: root.theme.accent; selectedTextColor: root.theme.field
         font.pixelSize: root.theme.dp(14); leftPadding: root.theme.dp(14)
         onActiveFocusChanged: if (activeFocus) root.revealOnFocus(this)
         background: Rectangle {
             color: root.theme.field; radius: root.theme.dp(6); border.width: root.theme.dp(2)
-            border.color: parent.activeFocus ? root.theme.accent : root.lightTheme ? root.theme.border : "#191919"
+            border.color: parent.activeFocus ? root.theme.accent : root.lightTheme ? root.theme.border : "#1c1b18"
         }
         onAccepted: root.submit()
     }
@@ -220,7 +220,7 @@ C.Dialog {
             Item { width: 1; height: root.theme.dp(20) }
             Rectangle {
                 x: root.theme.dp(20); width: parent.width - root.theme.dp(40)
-                height: root.theme.dp(1); color: root.lightTheme ? root.theme.border : "#222222"
+                height: root.theme.dp(1); color: root.lightTheme ? root.theme.border : "#262521"
             }
             Item {
                 width: parent.width; height: Math.max(root.theme.dp(57), createHeading.y + createHeading.height + root.theme.dp(23))

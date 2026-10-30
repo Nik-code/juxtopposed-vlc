@@ -6,7 +6,7 @@ Flickable {
     id: root
     property var artworkForItem: model => model.thumbnail || model.small_cover || model.cover || ""
     property real scaleFactor: 1
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property bool lightTheme: false
     property var sections: []
     property bool expanded: false
@@ -136,7 +136,7 @@ Flickable {
                                             iconName: section.modelData.icon
                                             iconSize: root.expanded ? 48 : 24
                                             showPlaceholderBackground: root.expanded
-                                            placeholderColor: root.lightTheme ? root.theme.field : section.modelData.key === "folders" ? "#1e1e1e" : "#171717"
+                                            placeholderColor: root.lightTheme ? root.theme.field : section.modelData.key === "folders" ? "#21201c" : "#1a1916"
                                             cornerRadius: root.expanded ? 12 : 2
                                             progress: ["watching", "listening"].includes(section.modelData.key) ? Number(entry.model.progress || 0) : 0
                                             surroundColor: button.down || button.selected ? root.theme.selected : button.hovered ? root.theme.hover : root.theme.panel

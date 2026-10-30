@@ -9,7 +9,7 @@ ColumnLayout {
     property real scaleFactor: 1
     property bool lightTheme: false
     property Component videoBackdropContent
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     readonly property RedesignTheme theme: RedesignTheme { scaleFactor: root.scaleFactor; lightTheme: root.lightTheme; accentColor: root.accentColor }
     spacing: theme.dp(10)
     Text { text: qsTr("Online Subtitles"); color: root.theme.settingsHeading; font.pixelSize: root.theme.dp(16); Layout.topMargin: root.theme.dp(24) }

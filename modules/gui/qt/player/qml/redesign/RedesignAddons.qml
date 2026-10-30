@@ -8,7 +8,7 @@ ColumnLayout {
     required property var backend
     property real scaleFactor: 1
     property bool lightTheme: false
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property string selectedId: ""
     property string actionMessage: ""
     property bool discoveryRequested: false
@@ -31,7 +31,7 @@ ColumnLayout {
         objectName: "addonsFrame"
         Layout.fillWidth: true; Layout.preferredHeight: theme.dp(194)
         color: theme.field; radius: theme.dp(6); border.width: theme.dp(2)
-        border.color: list.activeFocus ? theme.accent : root.lightTheme ? theme.border : "#191919"
+        border.color: list.activeFocus ? theme.accent : root.lightTheme ? theme.border : "#1c1b18"
         C.ScrollView {
             anchors.fill: parent; anchors.margins: theme.dp(2)
             clip: true; contentWidth: availableWidth
@@ -98,10 +98,10 @@ ColumnLayout {
             Layout.columnSpan: parent.wide ? 1 : 2
             Layout.preferredWidth: theme.dp(210); Layout.minimumWidth: theme.dp(90); Layout.fillWidth: !parent.wide
             implicitHeight: theme.dp(36)
-            placeholderText: qsTr("Search"); placeholderTextColor: root.lightTheme ? theme.foreground : "#404040"
+            placeholderText: qsTr("Search"); placeholderTextColor: root.lightTheme ? theme.foreground : "#4a4942"
             color: theme.foreground; font.pixelSize: theme.dp(14); selectByMouse: true
             Accessible.name: qsTr("Search add-ons")
-            background: Rectangle { color: theme.field; radius: theme.dp(6); border.width: theme.dp(2); border.color: search.activeFocus ? theme.accent : root.lightTheme ? theme.border : "#191919" }
+            background: Rectangle { color: theme.field; radius: theme.dp(6); border.width: theme.dp(2); border.color: search.activeFocus ? theme.accent : root.lightTheme ? theme.border : "#1c1b18" }
             onTextEdited: { root.selectedId = ""; root.actionMessage = ""; root.backend.searchPattern = text }
         }
         Item { Layout.fillWidth: true; visible: parent.wide }
@@ -127,7 +127,7 @@ ColumnLayout {
         Layout.fillWidth: true; Layout.minimumWidth: 0
         implicitHeight: header.implicitHeight + Math.min(detailsContent.implicitHeight, theme.dp(260)) + theme.dp(28)
         color: theme.field; radius: theme.dp(6); border.width: theme.dp(2)
-        border.color: root.lightTheme ? theme.border : "#191919"
+        border.color: root.lightTheme ? theme.border : "#1c1b18"
         ColumnLayout {
             anchors.fill: parent; anchors.margins: theme.dp(12); spacing: theme.dp(4)
             RowLayout {
@@ -203,6 +203,6 @@ ColumnLayout {
         Layout.preferredWidth: theme.dp(100); implicitHeight: theme.dp(32)
         scaleFactor: root.scaleFactor; lightTheme: root.lightTheme; accentColor: root.accentColor
         text: caption; captionFontWeight: Font.DemiBold
-        background: Rectangle { radius: theme.dp(6); color: parent.hovered ? theme.hover : root.lightTheme ? theme.background : "#191919"; border.color: parent.visualFocus ? theme.accent : "transparent" }
+        background: Rectangle { radius: theme.dp(6); color: parent.hovered ? theme.hover : root.lightTheme ? theme.background : "#1c1b18"; border.color: parent.visualFocus ? theme.accent : "transparent" }
     }
 }

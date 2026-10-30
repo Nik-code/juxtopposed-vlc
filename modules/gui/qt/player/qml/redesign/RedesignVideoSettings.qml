@@ -13,7 +13,7 @@ ColumnLayout {
     property real scaleFactor: 1
     property bool lightTheme: false
     property Component videoBackdropContent
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property int liveRevision: 0
     readonly property RedesignTheme theme: RedesignTheme { scaleFactor: root.scaleFactor; lightTheme: root.lightTheme; accentColor: root.accentColor }
     signal trackRequested(int index)
@@ -152,8 +152,8 @@ ColumnLayout {
         property bool effectEnabled: true
         Layout.fillWidth: true
         fillOrigin: from
-        fillColor: effectEnabled ? theme.progress : root.lightTheme ? theme.border : "#232323"
-        handleColor: effectEnabled ? theme.menuAccent : root.lightTheme ? theme.playerLabel : "#707070"
+        fillColor: effectEnabled ? theme.progress : root.lightTheme ? theme.border : "#262521"
+        handleColor: effectEnabled ? theme.menuAccent : root.lightTheme ? theme.playerLabel : "#747268"
         labelColor: theme.playerLabel
         scaleFactor: root.scaleFactor; lightTheme: root.lightTheme; accentColor: root.accentColor
         visible: root.backend.describe(optionName).kind !== undefined
@@ -248,7 +248,7 @@ ColumnLayout {
                     caption: modelData; text: qsTr("Flip: %1").arg(modelData); selected: root.flip === index
                     background: Rectangle {
                         radius: theme.dp(4)
-                        color: parent.selected ? theme.progress : parent.hovered ? theme.hover : root.lightTheme ? theme.background : "#191919"
+                        color: parent.selected ? theme.progress : parent.hovered ? theme.hover : root.lightTheme ? theme.background : "#1c1b18"
                         border.width: parent.visualFocus ? 1 : 0; border.color: theme.accent
                     }
                     onClicked: root.setFlip(index)
@@ -387,7 +387,7 @@ ColumnLayout {
                                 anchors.leftMargin: borderField.leftPadding; anchors.rightMargin: borderField.rightPadding
                                 visible: !borderField.activeFocus; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight
                                 color: theme.foreground; font: borderField.font; textFormat: Text.StyledText
-                                text: root.borders()[modelData.side] + ' <font color="' + (root.lightTheme ? theme.foreground : "#404040") + '">px</font>'
+                                text: root.borders()[modelData.side] + ' <font color="' + (root.lightTheme ? theme.foreground : "#4a4942") + '">px</font>'
                                 Accessible.ignored: true
                             }
                             Text { anchors.left: parent.left; anchors.leftMargin: theme.dp(12); anchors.verticalCenter: parent.verticalCenter; text: parent.modelData.label; color: theme.playerLabel; font: parent.font }
@@ -474,14 +474,14 @@ ColumnLayout {
                     Rectangle {
                         x: -theme.dp(16); y: parent.height + (modelData.name === "extract" ? theme.dp(9) : 0)
                         width: parent.width + theme.dp(32); height: theme.dp(1)
-                        color: root.lightTheme ? theme.border : "#222222"
+                        color: root.lightTheme ? theme.border : "#262521"
                     }
                 }
             }
             FilterSwitch { label: qsTr("Negate Colors"); filterName: "invert" }
-            Rectangle { Layout.fillWidth: true; Layout.leftMargin: -theme.dp(16); Layout.rightMargin: -theme.dp(16); Layout.topMargin: -theme.dp(1); height: theme.dp(1); color: root.lightTheme ? theme.border : "#222222" }
+            Rectangle { Layout.fillWidth: true; Layout.leftMargin: -theme.dp(16); Layout.rightMargin: -theme.dp(16); Layout.topMargin: -theme.dp(1); height: theme.dp(1); color: root.lightTheme ? theme.border : "#262521" }
             FilterSwitch { label: qsTr("Posterize"); filterName: "posterize" }
-            Rectangle { Layout.fillWidth: true; Layout.leftMargin: -theme.dp(16); Layout.rightMargin: -theme.dp(16); Layout.topMargin: -theme.dp(1); height: theme.dp(1); color: root.lightTheme ? theme.border : "#222222" }
+            Rectangle { Layout.fillWidth: true; Layout.leftMargin: -theme.dp(16); Layout.rightMargin: -theme.dp(16); Layout.topMargin: -theme.dp(1); height: theme.dp(1); color: root.lightTheme ? theme.border : "#262521" }
             FilterSwitch { Layout.topMargin: theme.dp(5); label: qsTr("Gradient"); filterName: "gradient" }
             RedesignComboBox {
                 objectName: "videoGradientMode"
@@ -508,7 +508,7 @@ ColumnLayout {
                     }
                 }
             }
-            Rectangle { Layout.fillWidth: true; Layout.leftMargin: -theme.dp(16); Layout.rightMargin: -theme.dp(16); Layout.topMargin: theme.dp(4); height: theme.dp(1); color: root.lightTheme ? theme.border : "#222222" }
+            Rectangle { Layout.fillWidth: true; Layout.leftMargin: -theme.dp(16); Layout.rightMargin: -theme.dp(16); Layout.topMargin: theme.dp(4); height: theme.dp(1); color: root.lightTheme ? theme.border : "#262521" }
             FilterSlider { objectName: "videoSepia"; Layout.topMargin: theme.dp(21); label: qsTr("Sepia Intensity"); optionName: "sepia-intensity"; from: 0; to: 255; stepSize: 1; ticks: [0, 85, 170, 255] }
         }
     }

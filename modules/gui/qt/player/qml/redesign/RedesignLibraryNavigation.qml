@@ -5,7 +5,7 @@ import QtQuick.Controls.Basic as C
 Rectangle {
     id: root
     property real scaleFactor: 1
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property bool lightTheme: false
     property Component videoBackdropContent
     property bool expanded: false

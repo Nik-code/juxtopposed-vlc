@@ -8,7 +8,7 @@ ColumnLayout {
     property var plugins: []
     property real scaleFactor: 1
     property bool lightTheme: false
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property string sortColumn: "name"
     property bool sortDescending: false
     readonly property RedesignTheme theme: RedesignTheme { scaleFactor: root.scaleFactor; lightTheme: root.lightTheme; accentColor: root.accentColor }
@@ -34,7 +34,7 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true; Layout.minimumWidth: 0; Layout.preferredHeight: theme.dp(228)
         color: theme.field; radius: theme.dp(6); border.width: theme.dp(2)
-        border.color: list.activeFocus ? theme.accent : root.lightTheme ? theme.border : "#191919"
+        border.color: list.activeFocus ? theme.accent : root.lightTheme ? theme.border : "#1c1b18"
         ColumnLayout {
             anchors.fill: parent; anchors.margins: theme.dp(2); spacing: 0
             RowLayout {
@@ -48,7 +48,7 @@ ColumnLayout {
                     text: qsTr("Sort by priority. VLC uses priority to select a plugin when more than one plugin can do the same task.")
                 }
             }
-            Rectangle { Layout.fillWidth: true; height: theme.dp(1); color: root.lightTheme ? theme.border : "#191919" }
+            Rectangle { Layout.fillWidth: true; height: theme.dp(1); color: root.lightTheme ? theme.border : "#1c1b18" }
             C.ScrollView {
                 Layout.fillWidth: true; Layout.fillHeight: true; contentWidth: availableWidth; clip: true
                 ListView {
@@ -101,10 +101,10 @@ ColumnLayout {
             objectName: "pluginsSearch"
             Layout.fillWidth: true; Layout.preferredWidth: theme.dp(210); Layout.maximumWidth: theme.dp(210); Layout.minimumWidth: 0
             implicitHeight: theme.dp(36)
-            placeholderText: qsTr("Search"); placeholderTextColor: root.lightTheme ? theme.foreground : "#404040"
+            placeholderText: qsTr("Search"); placeholderTextColor: root.lightTheme ? theme.foreground : "#4a4942"
             color: theme.foreground; font.pixelSize: theme.dp(14); selectByMouse: true
             Accessible.name: qsTr("Search plugins")
-            background: Rectangle { color: theme.field; radius: theme.dp(6); border.width: theme.dp(2); border.color: search.activeFocus ? theme.accent : root.lightTheme ? theme.border : "#191919" }
+            background: Rectangle { color: theme.field; radius: theme.dp(6); border.width: theme.dp(2); border.color: search.activeFocus ? theme.accent : root.lightTheme ? theme.border : "#1c1b18" }
         }
         Item { Layout.fillWidth: true; Layout.minimumWidth: 0 }
         Text {

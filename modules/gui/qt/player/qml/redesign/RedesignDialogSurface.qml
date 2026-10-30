@@ -5,7 +5,7 @@ Rectangle {
     id: root
     property RedesignTheme theme: RedesignTheme { }
     property Component videoBackdropContent
-    property color fill: theme.lightTheme ? theme.panel : "#191919"
+    property color fill: theme.lightTheme ? theme.panel : "#1c1b18"
     color: Qt.rgba(fill.r, fill.g, fill.b, theme.floatingOpacity)
     radius: theme.dp(14)
     Loader {

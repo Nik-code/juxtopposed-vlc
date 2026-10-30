@@ -7,7 +7,7 @@ import QtQuick.Templates as T
 ColumnLayout {
     id: root
     property real scaleFactor: 1
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property bool lightTheme: false
     property string label
     property color labelColor: theme.foreground
@@ -106,7 +106,7 @@ ColumnLayout {
                 height: valueField.height + (root.valueFieldOutline ? theme.dp(2) : 0)
                 radius: theme.dp(6); color: theme.field
                 border.width: valueField.activeFocus || root.valueFieldOutline ? theme.dp(2) : 0
-                border.color: valueField.activeFocus ? theme.accent : root.lightTheme ? theme.border : "#191919"
+                border.color: valueField.activeFocus ? theme.accent : root.lightTheme ? theme.border : "#1c1b18"
             }
             Accessible.name: root.label
             onValueModified: root.moved(value / factor)

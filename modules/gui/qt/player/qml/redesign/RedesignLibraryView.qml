@@ -6,7 +6,7 @@ import QtQuick.Controls.Basic as C
 Item {
     id: root
     property real scaleFactor: 1
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property bool lightTheme: false
     property Component videoBackdropContent
     property var mediaModel
@@ -363,7 +363,7 @@ Item {
     component SearchField: C.TextField {
         objectName: "librarySearchField"
         placeholderText: qsTr("Search")
-        placeholderTextColor: root.wideToolbar && !root.lightTheme ? "#404040" : root.theme.foreground
+        placeholderTextColor: root.wideToolbar && !root.lightTheme ? "#4a4942" : root.theme.foreground
         text: root.searchText
         onTextEdited: root.searchText = text
         color: root.theme.bright
@@ -372,7 +372,7 @@ Item {
         leftPadding: root.expanded ? root.theme.dp(42) : root.theme.dp(10)
         topPadding: root.wideToolbar ? root.theme.dp(6.5) : padding
         bottomPadding: root.wideToolbar ? root.theme.dp(5.5) : padding
-        background: Rectangle { color: root.wideToolbar && !root.lightTheme ? "#151515" : root.theme.field; radius: root.theme.dp(6); border.width: parent.activeFocus ? 1 : 0; border.color: root.theme.accent }
+        background: Rectangle { color: root.wideToolbar && !root.lightTheme ? "#181715" : root.theme.field; radius: root.theme.dp(6); border.width: parent.activeFocus ? 1 : 0; border.color: root.theme.accent }
         RedesignIcon { visible: root.expanded; x: root.theme.dp(8); anchors.verticalCenter: parent.verticalCenter; width: root.theme.dp(24); height: width; name: "search"; color: root.theme.playerLabel }
     }
     Component {
@@ -445,7 +445,7 @@ Item {
         Rectangle {
             objectName: "libraryToolbarDivider"
             Layout.fillWidth: true; height: theme.dp(1)
-            color: !root.expanded && !root.lightTheme ? "#222222" : theme.border
+            color: !root.expanded && !root.lightTheme ? "#262521" : theme.border
             antialiasing: !root.expanded
             transform: Translate { y: root.expanded ? 0 : root.theme.dp(0.5) }
         }

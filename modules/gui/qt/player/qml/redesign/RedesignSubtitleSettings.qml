@@ -12,7 +12,7 @@ ColumnLayout {
     property var livePixelSize: undefined
     property real scaleFactor: 1
     property bool lightTheme: false
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     readonly property RedesignTheme theme: RedesignTheme { scaleFactor: root.scaleFactor; lightTheme: root.lightTheme; accentColor: root.accentColor }
     readonly property bool pixels: { backend.revision; return (liveSizeMode >= 0 ? liveSizeMode : Number(backend.value("sub-text-size-mode"))) === 1 }
     readonly property bool useEmbeddedStyle: { backend.revision; return !!backend.value("sub-text-use-embedded-style") }
@@ -126,7 +126,7 @@ ColumnLayout {
                         caption: modelData; text: modelData
                         foreground: theme.playerLabel
                         selected: root.pixels === (index === 1)
-                        background: Rectangle { radius: theme.dp(4); color: parent.selected ? theme.progress : parent.hovered ? theme.hover : root.lightTheme ? theme.background : "#191919"; border.width: parent.visualFocus ? 1 : 0; border.color: theme.accent }
+                        background: Rectangle { radius: theme.dp(4); color: parent.selected ? theme.progress : parent.hovered ? theme.hover : root.lightTheme ? theme.background : "#1c1b18"; border.width: parent.visualFocus ? 1 : 0; border.color: theme.accent }
                         onClicked: root.backend.stage("sub-text-size-mode", index)
                     }
                 }

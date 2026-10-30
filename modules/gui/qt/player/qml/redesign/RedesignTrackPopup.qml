@@ -16,7 +16,7 @@ C.Popup {
         onTriggered: root.audioDevices.refresh()
     }
     property real scaleFactor: 1
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property bool lightTheme: false
     property string page: "subtitles"
     property Item placementArea: parent
@@ -101,7 +101,7 @@ C.Popup {
                         selectedIconName: modelData.key + "-two-tone"
                         selectedForeground: theme.foreground
                         selectedIconForeground: modelData.key === "video" ? theme.accent : theme.playerLabel
-                        iconForeground: root.lightTheme ? Qt.lighter(theme.foreground, 1.5) : "#404040"
+                        iconForeground: root.lightTheme ? Qt.lighter(theme.foreground, 1.5) : "#4a4942"
                         foreground: root.lightTheme ? Qt.lighter(theme.foreground, 1.5) : theme.playerLabel
                         iconDetailColor: selected ? modelData.key === "video" ? theme.playerLabel : theme.menuAccent : iconForeground
                         background: Rectangle { color: parent.hovered ? theme.hover : "transparent"; border.width: parent.visualFocus ? 1 : 0; border.color: theme.accent }

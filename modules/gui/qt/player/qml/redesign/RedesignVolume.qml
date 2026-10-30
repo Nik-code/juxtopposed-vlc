@@ -6,7 +6,7 @@ import QtQuick.Controls.Basic as C
 T.Slider {
     id: root
     property real scaleFactor: 1
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property bool lightTheme: false
     property bool muted: false
     // The audio level can exceed the slider's configured visual range.
@@ -46,7 +46,7 @@ T.Slider {
                 + " L2 " + (height * 0.65) + " Q0 " + (height * 0.65) + " 0 " + (height * 0.5) + " Z"
             return '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height + '">'
                 + '<defs><linearGradient id="volume" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="' + width + '" y2="0">'
-                + '<stop offset="0" stop-color="#6d9c00"/><stop offset="0.7" stop-color="#d4b400"/><stop offset="1" stop-color="#d37918"/>'
+                + '<stop offset="0" stop-color="#6d9c00"/><stop offset="0.7" stop-color="#d4b400"/><stop offset="1" stop-color="#f0702b"/>'
                 + '</linearGradient></defs><path d="' + path + '" fill="%FILL%"/></svg>'
         }
         Item {
@@ -55,7 +55,7 @@ T.Slider {
             RedesignSvg {
                 objectName: "volumeConeBackground"
                 anchors.fill: parent
-                svg: coneBackground.artwork.replace("%FILL%", "#090909")
+                svg: coneBackground.artwork.replace("%FILL%", "#100f0e")
             }
             Item {
                 objectName: "volumeConeClip"

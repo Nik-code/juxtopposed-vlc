@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 import QtQuick
 
+// Oat (light) and Sumi (dark), the palettes of the Nagi themes.
 QtObject {
     property real scaleFactor: 1
-    property color accentColor: "#d37918"
+    // Callers still pass this through; each theme has its own atomic orange.
+    property color accentColor: "#f0702b"
     property bool lightTheme: false
     // Standalone previews use the design default; the app supplies a live preference.
     readonly property bool transparencyEnabled: typeof redesignAppearance === "undefined" || !redesignAppearance
@@ -14,37 +16,35 @@ QtObject {
     readonly property real menuItemPadding: dp(compactMenus ? 8 : 14)
     readonly property real menuPadding: dp(compactMenus ? 2 : 4)
     readonly property real floatingOpacity: transparencyEnabled ? 0.90 : 1
-    readonly property color background: lightTheme ? "#acacac" : "#1b1b1b"
-    readonly property color panel: lightTheme ? "#c3c3c3" : "#0f0f0f"
-    readonly property color floatingPanel: lightTheme ? Qt.rgba(195 / 255, 195 / 255, 195 / 255, floatingOpacity) : Qt.rgba(14 / 255, 14 / 255, 14 / 255, floatingOpacity)
-    readonly property color libraryPanel: lightTheme ? panel : "#0e0e0e"
-    readonly property color libraryOverlay: lightTheme ? Qt.rgba(231 / 255, 231 / 255, 231 / 255, floatingOpacity) : Qt.rgba(14 / 255, 14 / 255, 14 / 255, floatingOpacity)
-    readonly property color libraryNavigation: lightTheme ? background : "#191919"
-    readonly property color libraryNavigationOverlay: lightTheme ? Qt.rgba(213 / 255, 213 / 255, 213 / 255, transparencyEnabled ? 0.75 : 1) : "#191919"
-    readonly property color field: lightTheme ? "#dedede" : "#090909"
-    readonly property color border: lightTheme ? "#969696" : "#292929"
-    readonly property color foreground: lightTheme ? "#404040" : "#8f8f8f"
-    readonly property color bright: lightTheme ? "#2e2e2e" : "#e5e5e5"
-    readonly property color settingsHeading: lightTheme ? bright : "#c6c6c6"
-    readonly property color playerHeading: lightTheme ? bright : "#969696"
-    readonly property color playerLabel: lightTheme ? foreground : "#6b6b6b"
-    readonly property color hover: lightTheme ? "#d5d5d5" : "#292929"
-    readonly property color selected: lightTheme ? "#b8b8b8" : "#333333"
-    readonly property color accent: accentColor
-    readonly property color menuAccent: accentColor.toString() === "#d37918" ? "#ab6314" : Qt.darker(accentColor, 1.23)
-    // Keep the original orange palette; other accents use the Figma fill opacity.
-    readonly property bool originalAccent: accentColor.toString() === "#d37918"
-    readonly property real accentFillOpacity: lightTheme ? 0.35 : accentColor.toString() === "#185dd3" ? 0.30 : 0.24
-    readonly property color progress: originalAccent ? lightTheme ? "#d8ba9a" : "#371f06" : tintAccent(field, accentFillOpacity)
-    readonly property color sliderTick: lightTheme ? Qt.darker(field, 1.12) : originalAccent ? "#1a1611" : tintAccent(field, 0.1)
-    readonly property color subtitleCue: lightTheme ? "#a3a3a3" : "#202020"
-    readonly property color subtitleCueText: lightTheme ? "#161616" : bright
-    readonly property color subtitleCueProgress: originalAccent ? lightTheme ? "#a27b53" : "#4e3823" : tintAccent(subtitleCue, accentFillOpacity)
+    readonly property color background: lightTheme ? "#e1dfd1" : "#1c1b18"
+    readonly property color panel: lightTheme ? "#ebebdf" : "#141412"
+    readonly property color floatingPanel: lightTheme ? Qt.rgba(244 / 255, 243 / 255, 236 / 255, floatingOpacity) : Qt.rgba(20 / 255, 20 / 255, 18 / 255, floatingOpacity)
+    readonly property color libraryPanel: panel
+    readonly property color libraryOverlay: floatingPanel
+    readonly property color libraryNavigation: lightTheme ? background : "#1c1b18"
+    readonly property color libraryNavigationOverlay: lightTheme ? Qt.rgba(225 / 255, 223 / 255, 209 / 255, transparencyEnabled ? 0.75 : 1) : "#1c1b18"
+    readonly property color field: lightTheme ? "#f4f3ec" : "#100f0e"
+    readonly property color border: lightTheme ? "#c9c7b9" : "#2e2d29"
+    readonly property color foreground: lightTheme ? "#4a4942" : "#9c9a8e"
+    readonly property color bright: lightTheme ? "#1a1a17" : "#ebebdf"
+    readonly property color settingsHeading: lightTheme ? bright : "#bdbbae"
+    readonly property color playerHeading: lightTheme ? bright : "#a09e91"
+    readonly property color playerLabel: lightTheme ? foreground : "#807e73"
+    readonly property color hover: lightTheme ? "#d6d4c5" : "#262521"
+    readonly property color selected: lightTheme ? "#cbc9ba" : "#34332e"
+    readonly property color accent: lightTheme ? "#e9631a" : "#f0702b"
+    readonly property color menuAccent: Qt.darker(accent, 1.23)
+    readonly property real accentFillOpacity: lightTheme ? 0.30 : 0.24
+    readonly property color progress: tintAccent(field, accentFillOpacity)
+    readonly property color sliderTick: lightTheme ? Qt.darker(field, 1.12) : tintAccent(field, 0.1)
+    readonly property color subtitleCue: lightTheme ? "#cbc9ba" : "#22211d"
+    readonly property color subtitleCueText: lightTheme ? "#1a1a17" : bright
+    readonly property color subtitleCueProgress: tintAccent(subtitleCue, accentFillOpacity)
     readonly property color danger: "#d33718"
-    readonly property color dangerBackground: lightTheme ? "#f8e2d9" : "#1a1111"
+    readonly property color dangerBackground: lightTheme ? "#f6e0d4" : "#1f1410"
 
     function dp(value: real): real { return value * scaleFactor }
     function tintAccent(background: color, opacity: real): color {
-        return Qt.tint(background, Qt.rgba(accentColor.r, accentColor.g, accentColor.b, opacity))
+        return Qt.tint(background, Qt.rgba(accent.r, accent.g, accent.b, opacity))
     }
 }

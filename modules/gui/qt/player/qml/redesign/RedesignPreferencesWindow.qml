@@ -190,7 +190,7 @@ RedesignSettingsDialog {
             Rectangle {
                 x: theme.dp(8); y: theme.dp(58); width: parent.width - theme.dp(8)
                 height: parent.height - y - theme.dp(8); radius: theme.dp(6)
-                color: root.lightTheme ? theme.background : "#191919"
+                color: root.lightTheme ? theme.background : "#1c1b18"
                 opacity: root.lightTheme ? 1 : 0.95
             }
             C.TextField {
@@ -200,10 +200,10 @@ RedesignSettingsDialog {
                 anchors.margins: theme.dp(8); anchors.rightMargin: 0; height: theme.dp(34)
                 leftPadding: theme.dp(42)
                 placeholderText: qsTr("Search")
-                color: theme.foreground; placeholderTextColor: root.lightTheme ? theme.foreground : "#404040"
+                color: theme.foreground; placeholderTextColor: root.lightTheme ? theme.foreground : "#4a4942"
                 font.pixelSize: theme.dp(14); selectByMouse: true
-                background: Rectangle { color: root.lightTheme ? theme.background : "#151515"; radius: theme.dp(6); border.width: searchField.activeFocus ? 1 : 0; border.color: theme.accent }
-                RedesignIcon { x: theme.dp(8); anchors.verticalCenter: parent.verticalCenter; width: theme.dp(24); height: width; name: "search"; color: root.lightTheme ? theme.foreground : "#6b6b6b" }
+                background: Rectangle { color: root.lightTheme ? theme.background : "#181715"; radius: theme.dp(6); border.width: searchField.activeFocus ? 1 : 0; border.color: theme.accent }
+                RedesignIcon { x: theme.dp(8); anchors.verticalCenter: parent.verticalCenter; width: theme.dp(24); height: width; name: "search"; color: root.lightTheme ? theme.foreground : "#6f6d63" }
                 onTextEdited: searchDelay.restart()
                 onTextChanged: if (!text.length) { searchDelay.stop(); root.search = "" }
                 onAccepted: { searchDelay.stop(); root.search = text }
@@ -247,7 +247,7 @@ RedesignSettingsDialog {
                                 visible: !!modelData.group
                                 height: visible ? theme.dp(modelData.key === "general" ? 47 : 41) : 0
                                 leftPadding: theme.dp(24); topPadding: theme.dp(modelData.key === "general" ? 16 : 10)
-                                text: modelData.group || ""; color: root.lightTheme ? theme.foreground : "#6b6b6b"; font.pixelSize: theme.dp(14)
+                                text: modelData.group || ""; color: root.lightTheme ? theme.foreground : "#6f6d63"; font.pixelSize: theme.dp(14)
                             }
                             Item {
                                 width: parent.width; height: theme.dp(48)
@@ -259,7 +259,7 @@ RedesignSettingsDialog {
                                     caption: modelData.title; text: caption; iconName: modelData.icon + (selected ? "-active" : "")
                                     leftAligned: true; contentLeftMargin: 8; captionSpacing: 12; captionVerticalOffset: 1
                                     selectedForeground: theme.bright
-                                    background: Rectangle { radius: theme.dp(2); color: parent.selected ? root.lightTheme ? theme.selected : "#222222" : parent.hovered ? theme.hover : "transparent"; border.width: parent.visualFocus ? 1 : 0; border.color: theme.accent }
+                                    background: Rectangle { radius: theme.dp(2); color: parent.selected ? root.lightTheme ? theme.selected : "#262521" : parent.hovered ? theme.hover : "transparent"; border.width: parent.visualFocus ? 1 : 0; border.color: theme.accent }
                                     selected: root.category === modelData.key && !root.search.length
                                     onActiveFocusChanged: if (activeFocus) root.revealNavigationItem(categoryButton)
                                     onClicked: {
@@ -328,14 +328,14 @@ RedesignSettingsDialog {
                                 anchors.fill: parent; anchors.margins: theme.dp(2)
                                 spacing: theme.dp(2)
                                 Repeater {
-                                    model: [{label: qsTr("Dark"), value: 2}, {label: qsTr("Light"), value: 1}, {label: qsTr("System"), value: 0}]
+                                    model: [{label: qsTr("Sumi"), value: 2}, {label: qsTr("Oat"), value: 1}, {label: qsTr("Auto"), value: 0}]
                                     RedesignButton {
                                         required property var modelData
                                         width: theme.dp(104); height: theme.dp(32)
                                         scaleFactor: root.scaleFactor; lightTheme: root.lightTheme; accentColor: root.accentColor
                                         caption: modelData.label; text: caption
                                         selected: MainCtx.colorScheme.scheme === modelData.value
-                                        background: Rectangle { color: parent.selected ? theme.progress : root.lightTheme ? theme.background : "#191919"; radius: theme.dp(4) }
+                                        background: Rectangle { color: parent.selected ? theme.progress : root.lightTheme ? theme.background : "#1c1b18"; radius: theme.dp(4) }
                                         onClicked: { MainCtx.colorScheme.setData(MainCtx.colorScheme.index(modelData.value, 0), true, Qt.CheckStateRole); preferenceStore.save() }
                                     }
                                 }
@@ -343,6 +343,7 @@ RedesignSettingsDialog {
                         }
                     }
                     Item {
+                        visible: false // Oat and Sumi share atomic orange.
                         width: parent.width; height: theme.dp(46)
                         Text { anchors.verticalCenter: parent.verticalCenter; text: qsTr("Accent color"); color: theme.foreground; font.pixelSize: theme.dp(14) }
                         Item {
@@ -353,7 +354,7 @@ RedesignSettingsDialog {
                             Row {
                                 anchors.fill: parent
                                 Repeater {
-                                    model: ["#d37918", "#e15032", "#c49e23", "#19a234", "#18aad3", "#185dd3", "#8e42ff", "#f052b3", "#afafaf"]
+                                    model: ["#f0702b", "#e15032", "#c49e23", "#19a234", "#18aad3", "#185dd3", "#8e42ff", "#f052b3", "#b5b3a6"]
                                     RedesignButton {
                                         required property string modelData
                                         readonly property bool active: { preferenceStore.revision; return root.accentColor.toString() === modelData }
@@ -417,7 +418,7 @@ RedesignSettingsDialog {
                                     objectName: "preferencesEditShortcuts"
                                     caption: qsTr("Edit Keyboard Shortcuts"); text: caption
                                     captionFontWeight: Font.Medium
-                                    background: Rectangle { radius: theme.dp(6); color: parent.hovered ? theme.hover : root.lightTheme ? theme.background : "#191919" }
+                                    background: Rectangle { radius: theme.dp(6); color: parent.hovered ? theme.hover : root.lightTheme ? theme.background : "#1c1b18" }
                                     onClicked: { content.forceActiveFocus(); if (!preferenceStore.dirty || preferenceStore.save()) shortcuts.open() }
                                 }
                             }
@@ -431,7 +432,7 @@ RedesignSettingsDialog {
                                     objectName: "preferencesResetShortcuts"
                                     caption: qsTr("Reset"); text: caption
                                     captionFontWeight: Font.Medium
-                                    background: Rectangle { radius: theme.dp(6); color: parent.hovered ? theme.hover : root.lightTheme ? theme.background : "#191919" }
+                                    background: Rectangle { radius: theme.dp(6); color: parent.hovered ? theme.hover : root.lightTheme ? theme.background : "#1c1b18" }
                                     onClicked: {
                                         for (const entry of preferenceStore.catalog("controls", ""))
                                             if (entry.name.startsWith("key-") || entry.name.startsWith("global-key-")) preferenceStore.reset(entry.name)
@@ -470,7 +471,7 @@ RedesignSettingsDialog {
                                 RedesignIcon { name: root.advanced ? "chevron-down" : (LayoutMirroring.enabled ? "chevron-left" : "chevron-right"); color: theme.foreground; width: theme.dp(20); height: width }
                             }
                         }
-                        background: Rectangle { color: parent.hovered ? theme.hover : root.lightTheme ? theme.background : "#191919"; opacity: root.lightTheme ? 1 : 0.95; radius: theme.dp(2) }
+                        background: Rectangle { color: parent.hovered ? theme.hover : root.lightTheme ? theme.background : "#1c1b18"; opacity: root.lightTheme ? 1 : 0.95; radius: theme.dp(2) }
                         onClicked: root.advanced = !root.advanced
                     }
                 }

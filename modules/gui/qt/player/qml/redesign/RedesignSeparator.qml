@@ -4,7 +4,7 @@ import QtQuick
 Item {
     id: root
     property real scaleFactor: 1
-    property color color: "#222222"
+    property color color: "#262521"
     property string dashArray: ""
     readonly property real pixelRatio: Screen.devicePixelRatio
     readonly property int rasterGrid: {

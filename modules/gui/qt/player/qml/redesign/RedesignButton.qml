@@ -6,7 +6,7 @@ import QtQuick.Controls.Basic as C
 T.Button {
     id: root
     property real scaleFactor: 1
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property bool lightTheme: false
     property string iconName
     property string selectedIconName: iconName
@@ -87,7 +87,7 @@ T.Button {
             anchors.verticalCenter: parent.verticalCenter
             name: root.selected ? root.selectedIconName : root.iconName
             sidebarReveal: root.iconReveal
-            color: root.iconName === "cone" ? theme.accent : root.accent ? "#161616" : root.selected ? root.selectedIconForeground : root.hovered || root.visualFocus ? theme.bright : root.iconForeground
+            color: root.iconName === "cone" ? theme.accent : root.accent ? "#191815" : root.selected ? root.selectedIconForeground : root.hovered || root.visualFocus ? theme.bright : root.iconForeground
             detailColor: root.iconDetailColor === undefined ? color : root.iconDetailColor
             opacity: root.enabled ? 1 : root.primaryAction ? 0.5 : 0.35
         }
@@ -98,7 +98,7 @@ T.Button {
             anchors.verticalCenter: parent.verticalCenter
             anchors.verticalCenterOffset: theme.dp(root.captionVerticalOffset)
             text: root.caption
-            color: root.iconName === "cone" ? theme.accent : root.accent ? "#161616" : root.selected ? root.selectedForeground : root.foreground
+            color: root.iconName === "cone" ? theme.accent : root.accent ? "#191815" : root.selected ? root.selectedForeground : root.foreground
             font.pixelSize: theme.dp(root.captionFontSize)
             font.weight: root.captionFontWeight
             opacity: root.enabled ? 1 : root.primaryAction ? 0.5 : 0.35

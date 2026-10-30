@@ -11,7 +11,7 @@ import QtQuick
 Item {
     id: root
     property string name
-    property color color: "#8f8f8f"
+    property color color: "#9c9a8e"
     property color detailColor: color
     property real sidebarReveal: 0
     readonly property bool hasDetail: name === "sort-active" || (paths[name] || "").includes("DETAIL")

@@ -7,7 +7,7 @@ ColumnLayout {
     required property var backend
     property real scaleFactor: 1
     property bool lightTheme: false
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property bool expanded: false
     readonly property bool effectEnabled: { backend.revision; return !!backend.value("filter:audio-filter:spatializer") }
     readonly property RedesignTheme theme: RedesignTheme { scaleFactor: root.scaleFactor; lightTheme: root.lightTheme; accentColor: root.accentColor }

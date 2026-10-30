@@ -8,7 +8,7 @@ C.Dialog {
     popupType: C.Popup.Item
     property real scaleFactor: 1
     property bool lightTheme: false
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property Component videoBackdropContent
     property bool hasCustomKey: false
     property bool hasConsumerKey: false

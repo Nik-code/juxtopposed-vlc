@@ -71,7 +71,7 @@ Item {
         textFormat: Text.PlainText
         horizontalAlignment: Text.AlignHCenter
         elide: Text.ElideRight
-        color: "#969696"
+        color: "#a09e91"
         font.pixelSize: 24 * root.scaleFactor
         font.weight: Font.Medium
         visible: root.ready && root.showTitle

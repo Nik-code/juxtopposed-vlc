@@ -8,7 +8,7 @@ ColumnLayout {
     required property var backend
     property real scaleFactor: 1
     property bool lightTheme: false
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property bool expanded: false
     property bool compact: false
     readonly property RedesignTheme theme: RedesignTheme { scaleFactor: root.scaleFactor; lightTheme: root.lightTheme; accentColor: root.accentColor }
@@ -30,7 +30,7 @@ ColumnLayout {
         scaleFactor: root.scaleFactor; lightTheme: root.lightTheme; accentColor: root.accentColor
         text: root.compact ? root.expanded ? qsTr("Collapse Settings") : qsTr("Expand Settings")
             : root.expanded ? qsTr("Close Equalizer") : qsTr("Open Equalizer")
-        background: Rectangle { radius: root.compact ? theme.dp(4) : 0; color: parent.hovered ? theme.hover : root.compact ? theme.field : root.lightTheme ? theme.background : "#191919" }
+        background: Rectangle { radius: root.compact ? theme.dp(4) : 0; color: parent.hovered ? theme.hover : root.compact ? theme.field : root.lightTheme ? theme.background : "#1c1b18" }
         contentItem: Item {
             RowLayout {
                 anchors.verticalCenter: parent.verticalCenter
@@ -48,7 +48,7 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true; Layout.preferredHeight: theme.dp(root.compact ? 300 : 448)
         visible: root.expanded
-        color: root.lightTheme ? theme.background : "#191919"
+        color: root.lightTheme ? theme.background : "#1c1b18"
         C.ScrollView {
             id: scroll
             objectName: "equalizerScroll"

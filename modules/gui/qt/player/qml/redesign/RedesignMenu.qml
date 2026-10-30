@@ -7,7 +7,7 @@ import QtQuick.Controls.Basic as C
 C.Menu {
     id: root
     property real scaleFactor: 1
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property bool lightTheme: false
     property Component videoBackdropContent
     property var recentModel: null
@@ -93,7 +93,7 @@ C.Menu {
     component MenuSurface: Rectangle {
         id: surface
         property bool shown: false
-        readonly property color fill: root.lightTheme ? root.theme.background : "#191919"
+        readonly property color fill: root.lightTheme ? root.theme.background : "#1c1b18"
         color: Qt.rgba(fill.r, fill.g, fill.b, root.theme.floatingOpacity)
         radius: root.theme.dp(10)
         Loader {
@@ -163,7 +163,7 @@ C.Menu {
                 x: -root.theme.dp(0.5); y: -root.theme.dp(0.5)
                 width: parent.width + root.theme.dp(1); height: root.theme.dp(1)
                 radius: height / 2; antialiasing: true
-                color: root.lightTheme ? root.theme.border : "#222222"
+                color: root.lightTheme ? root.theme.border : "#262521"
             }
         }
     }

@@ -8,7 +8,7 @@ C.Dialog {
     popupType: C.Popup.Item
     property real scaleFactor: 1
     property bool lightTheme: false
-    property color accentColor: "#d37918"
+    property color accentColor: "#f0702b"
     property Component videoBackdropContent
     property Component nestedBackdropContent
     readonly property RedesignTheme theme: RedesignTheme { scaleFactor: root.scaleFactor; lightTheme: root.lightTheme; accentColor: root.accentColor }
@@ -131,7 +131,7 @@ C.Dialog {
     closePolicy: saving && !cancelableSave ? C.Popup.NoAutoClose : C.Popup.CloseOnEscape
     background: RedesignDialogSurface {
         theme: root.theme
-        fill: root.theme.lightTheme ? root.theme.panel : "#0e0e0e"
+        fill: root.theme.lightTheme ? root.theme.panel : "#121210"
         videoBackdropContent: root.videoBackdropContent
     }
     C.Overlay.modal: Rectangle { color: "#80000000" }
@@ -438,11 +438,11 @@ C.Dialog {
     Shortcut { sequences: ["Ctrl+Return", "Ctrl+Enter"]; enabled: root.visible && !root.saving; onActivated: root.submit() }
 
     component HeaderComboBox: RedesignComboBox {
-        labelColor: root.lightTheme ? root.theme.foreground : "#969696"
+        labelColor: root.lightTheme ? root.theme.foreground : "#a09e91"
         leftPadding: root.theme.dp(12); labelVerticalOffset: 0.5
         scaleFactor: root.scaleFactor; lightTheme: root.lightTheme; accentColor: root.accentColor
         background: Rectangle {
-            color: root.lightTheme ? root.theme.panel : "#151515"; radius: root.theme.dp(6)
+            color: root.lightTheme ? root.theme.panel : "#181715"; radius: root.theme.dp(6)
             border.color: parent.visualFocus ? root.theme.accent : "transparent"
         }
         indicator: RedesignIcon {
@@ -506,11 +506,11 @@ C.Dialog {
                 scaleFactor: root.scaleFactor; lightTheme: root.lightTheme; accentColor: root.accentColor
                 iconName: "folder"; text: root.sourceFolder.length ? root.sourceFolderDisplay : root.sourceFolderCaption; tooltipTextFormat: Text.PlainText; leftAligned: true
                 enabled: !root.saving && !root.loadingDrop
-                background: Rectangle { color: root.lightTheme ? root.theme.panel : "#151515"; radius: root.theme.dp(6); border.color: parent.visualFocus ? root.theme.accent : "transparent" }
+                background: Rectangle { color: root.lightTheme ? root.theme.panel : "#181715"; radius: root.theme.dp(6); border.color: parent.visualFocus ? root.theme.accent : "transparent" }
                 contentItem: RowLayout {
                     spacing: root.theme.dp(10)
                     RedesignIcon { objectName: "trackAssignmentFolderIcon"; Layout.leftMargin: root.theme.dp(8); Layout.preferredWidth: root.theme.dp(24); Layout.preferredHeight: root.theme.dp(24); name: "folder"; color: root.theme.foreground }
-                    Text { objectName: "trackAssignmentFolderCaption"; Layout.fillWidth: true; Layout.rightMargin: root.theme.dp(12); text: root.sourceFolderCaption; textFormat: Text.PlainText; elide: Text.ElideMiddle; font.pixelSize: root.theme.dp(14); color: root.lightTheme ? root.theme.foreground : "#969696" }
+                    Text { objectName: "trackAssignmentFolderCaption"; Layout.fillWidth: true; Layout.rightMargin: root.theme.dp(12); text: root.sourceFolderCaption; textFormat: Text.PlainText; elide: Text.ElideMiddle; font.pixelSize: root.theme.dp(14); color: root.lightTheme ? root.theme.foreground : "#a09e91" }
                 }
                 onClicked: root.folderRequested()
             }
@@ -521,10 +521,10 @@ C.Dialog {
                 enabled: root.providerConfigured && !root.saving
                 text: root.searchTitle; placeholderText: qsTr("Search subtitles")
                 leftPadding: root.theme.dp(42); rightPadding: root.theme.dp(10)
-                color: root.lightTheme ? root.theme.foreground : "#969696"; placeholderTextColor: root.theme.foreground
+                color: root.lightTheme ? root.theme.foreground : "#a09e91"; placeholderTextColor: root.theme.foreground
                 font.pixelSize: root.theme.dp(14); selectByMouse: true
                 Accessible.name: qsTr("Search subtitles")
-                background: Rectangle { color: root.lightTheme ? root.theme.panel : "#151515"; radius: root.theme.dp(6); border.color: parent.visualFocus ? root.theme.accent : "transparent" }
+                background: Rectangle { color: root.lightTheme ? root.theme.panel : "#181715"; radius: root.theme.dp(6); border.color: parent.visualFocus ? root.theme.accent : "transparent" }
                 RedesignButton {
                     objectName: "trackAssignmentSearchButton"
                     anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
@@ -548,7 +548,7 @@ C.Dialog {
                 onModelChanged: Qt.callLater(syncLanguage)
                 Component.onCompleted: syncLanguage()
                 onActivated: index => { root.manualSearchLanguage = true; root.searchLanguage = root.searchLanguageChoices[index].code; root.requestSearch() }
-                background: Rectangle { color: root.lightTheme ? root.theme.panel : "#151515"; radius: root.theme.dp(6); border.color: parent.visualFocus ? root.theme.accent : "transparent" }
+                background: Rectangle { color: root.lightTheme ? root.theme.panel : "#181715"; radius: root.theme.dp(6); border.color: parent.visualFocus ? root.theme.accent : "transparent" }
             }
             C.TextField {
                 objectName: "trackAssignmentLink"
@@ -560,7 +560,7 @@ C.Dialog {
                 color: root.theme.foreground; placeholderTextColor: root.theme.foreground
                 font.pixelSize: root.theme.dp(14); selectByMouse: true
                 Accessible.name: placeholderText
-                background: Rectangle { color: root.lightTheme ? root.theme.panel : "#151515"; radius: root.theme.dp(6); border.color: parent.visualFocus ? root.theme.accent : "transparent" }
+                background: Rectangle { color: root.lightTheme ? root.theme.panel : "#181715"; radius: root.theme.dp(6); border.color: parent.visualFocus ? root.theme.accent : "transparent" }
                 RedesignIcon { anchors.left: parent.left; anchors.leftMargin: root.theme.dp(10); anchors.verticalCenter: parent.verticalCenter; width: root.theme.dp(20); height: width; name: "link"; color: root.theme.foreground }
                 onTextEdited: root.linkText = text
                 onAccepted: root.addLink()
@@ -680,7 +680,7 @@ C.Dialog {
                                 x: Math.min(0, entry.connectorNameWidth - Math.ceil(fileLabel.width))
                                 width: Math.max(0, Math.floor(parent.width) - x)
                                 scaleFactor: root.scaleFactor
-                                color: root.lightTheme ? root.theme.border : "#373737"
+                                color: root.lightTheme ? root.theme.border : "#3b3a34"
                                 dashArray: "8 8"
                             }
                         }

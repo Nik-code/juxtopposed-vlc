@@ -476,7 +476,7 @@ protected:
     bool                 m_gridView = false;
     bool                 m_hasGridListMode = false;
     Grouping             m_grouping = GROUPING_NONE;
-    QColor m_redesignAccent = QColor(QStringLiteral("#d37918"));
+    QColor m_redesignAccent = QColor(QStringLiteral("#f0702b"));
     bool m_backdropBlurEnabled = true;
     bool m_compactMenus = false;
     ColorSchemeModel*    m_colorScheme = nullptr;
