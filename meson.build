@@ -541,6 +541,7 @@ endif
 
 if get_option('branch_protection') \
     .require(host_machine.cpu_family() == 'aarch64', error_message: 'Branch protection is only available for AArch64') \
+    .require(host_system != 'darwin', error_message: 'Signed return addresses stop C++ exceptions unwinding on Darwin') \
     .require(cc.has_argument('-mbranch-protection=standard'), error_message: 'Compiler does not support `-mbranch-protection`') \
     .allowed()
     add_project_arguments('-mbranch-protection=standard', language: ['c', 'cpp'])
