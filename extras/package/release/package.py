@@ -247,7 +247,8 @@ def macos(stage, output, tag, commit, reuse_qt=False):
                 raise RuntimeError(f'Unresolved dependency in {binary}: {dep}')
         audit.append(str(binary.relative_to(app)))
     (output / f'macos-{arch}-dependency-audit.json').write_text(json.dumps(audit, indent=2) + '\n')
-    minimum = max(minimum_versions, key=lambda v: tuple(map(int, v.split('.'))))
+    # Homebrew bottles can carry a newer minos than they need; local builds may override it.
+    minimum = os.environ.get('MACOS_MINIMUM') or max(minimum_versions, key=lambda v: tuple(map(int, v.split('.'))))
     info['LSMinimumSystemVersion'] = minimum
     # Finish all bundle mutations before signing and verifying the final app.
     with (contents / 'Info.plist').open('wb') as stream:
