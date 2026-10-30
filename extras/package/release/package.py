@@ -170,6 +170,10 @@ def macos(stage, output, tag, commit, reuse_qt=False):
                     source = next((p for p in candidates if p.exists()), None)
                     if source is None:
                         raise RuntimeError(f'Cannot resolve {dep} in {binary}')
+                elif (dep.startswith('@loader_path/') and binary in origins and
+                      not (binary.parent / dep.removeprefix('@loader_path/')).exists()):
+                    # Copied libraries may name siblings relatively (Homebrew ICU).
+                    source = origins[binary].parent / dep.removeprefix('@loader_path/')
                 elif dep.startswith('@'):
                     continue  # Verified after all libraries have been copied.
                 else:
