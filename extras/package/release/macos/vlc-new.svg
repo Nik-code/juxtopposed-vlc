@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Nagi's ink tile and horizon lines, with the sun swapped for the VLC cone. -->
+  <rect x="100" y="100" width="824" height="824" rx="190" fill="#161512"/>
+  <path d="M512 262 680 628H344Z" fill="#e9631a" stroke="#e9631a" stroke-width="44" stroke-linejoin="round"/>
+  <path d="M413 424h198l27 60H386Z" fill="#ebebdf"/>
+  <rect x="265" y="676" width="494" height="44" rx="4" fill="#ebebdf"/>
+  <rect x="372" y="767" width="280" height="44" rx="4" fill="#ebebdf"/>
+</svg>

@@ -107,7 +107,7 @@ def macos(stage, output, tag, commit, reuse_qt=False):
     copy(stage / 'share/vlc', resources / 'share')
     copy(stage / 'share/locale', resources / 'share/locale')
     copy(ROOT / 'share/vlc512x512.png', resources / 'vlc.png')
-    copy(ROOT / 'modules/gui/macosx/Resources/App-Icons/VLC.icns', resources / 'vlc.icns')
+    copy(ROOT / 'extras/package/release/macos/vlc-new.icns', resources / 'vlc.icns')
     for name in ('COPYING', 'COPYING.LIB', 'AUTHORS', 'THANKS', 'README.md'):
         copy(ROOT / name, resources / name)
     copy(ROOT / 'modules/gui/qt/fonts/LICENSE.txt', resources / 'Inter-LICENSE.txt')

@@ -90,7 +90,7 @@ class PackageTests(unittest.TestCase):
                     path.write_bytes(b'\xcf\xfa\xed\xfe')
                 for name in ('share/vlc', 'share/locale'):
                     (stage / name).mkdir(parents=True)
-                for name in ('share/vlc512x512.png', 'modules/gui/macosx/Resources/App-Icons/VLC.icns',
+                for name in ('share/vlc512x512.png', 'extras/package/release/macos/vlc-new.icns',
                              'modules/gui/qt/fonts/LICENSE.txt', 'COPYING', 'COPYING.LIB',
                              'AUTHORS', 'THANKS', 'README.md'):
                     path = sources / name
