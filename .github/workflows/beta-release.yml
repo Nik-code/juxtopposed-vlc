@@ -217,7 +217,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/relocated app"
           ditto -x -k build-release-output/vlc-juxtopposed-${{ needs.prepare.outputs.version }}-macos-${{ matrix.arch }}.zip "$RUNNER_TEMP/relocated app"
-          python3 extras/package/release/verify.py --expected-version "$RELEASE_TAG" --gui --video "$RUNNER_TEMP/relocated app/VLC Juxtopposed.app/Contents/MacOS/vlc"
+          python3 extras/package/release/verify.py --expected-version "$RELEASE_TAG" --gui --video "$RUNNER_TEMP/relocated app/VLC new.app/Contents/MacOS/vlc"
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ needs.prepare.outputs.version }}-macos-${{ matrix.arch }}

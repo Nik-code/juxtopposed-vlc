@@ -372,7 +372,7 @@ modules are detected from the installed libraries; inspect Meson's summary.
 ```sh
 RELEASE_TAG=4.0.0-beta.5 JOBS=4 bash extras/package/release/build-native.sh
 python3 extras/package/release/verify.py \
-    'build-release-output/macos-arm64/VLC Juxtopposed.app/Contents/MacOS/vlc'
+    'build-release-output/macos-arm64/VLC new.app/Contents/MacOS/vlc'
 ```
 
 For an Intel build, replace `macos-arm64` with `macos-x86_64`. `QT_ROOT_DIR` can

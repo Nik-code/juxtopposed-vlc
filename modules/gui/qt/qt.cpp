@@ -1409,7 +1409,7 @@ static void *Thread( void *obj )
     }
 #endif
 
-    app.setApplicationDisplayName( qtr("VLC media player") );
+    app.setApplicationDisplayName( QStringLiteral("VLC new") );
     app.setApplicationVersion( QString::fromUtf8(VERSION_MESSAGE) );
 
 #ifndef Q_OS_MACOS // The Dock uses the application bundle's own icon.
