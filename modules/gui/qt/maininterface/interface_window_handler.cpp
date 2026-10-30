@@ -19,6 +19,9 @@
 #include "window_fullscreen.hpp"
 #include "mainctx.hpp"
 #include "compositor.hpp"
+#ifdef Q_OS_MACOS
+#include "macos_window.hpp"
+#endif
 #include <player/player_controller.hpp>
 #include <playlist/playlist_controller.hpp>
 #include "util/keyhelper.hpp"
@@ -61,8 +64,13 @@ InterfaceWindowHandler::InterfaceWindowHandler(qt_intf_t *_p_intf, MainCtx* main
     assert(m_window);
     assert(m_mainCtx);
 
+#ifdef Q_OS_MACOS
+    if (m_mainCtx->useClientSideDecoration())
+        macosSetupWindowChrome(m_window);
+#else
     if (m_mainCtx->useClientSideDecoration())
         m_window->setFlag(Qt::FramelessWindowHint);
+#endif
 
     /* */
     m_pauseOnMinimize = var_InheritBool( p_intf, "qt-pause-minimized" );
@@ -193,7 +201,12 @@ InterfaceWindowHandler::~InterfaceWindowHandler()
 
 void InterfaceWindowHandler::updateCSDWindowSettings()
 {
+#ifdef Q_OS_MACOS
+    if (m_mainCtx->useClientSideDecoration())
+        macosSetupWindowChrome(m_window);
+#else
     m_window->setFlag(Qt::FramelessWindowHint, m_mainCtx->useClientSideDecoration());
+#endif
 }
 
 bool InterfaceWindowHandler::eventFilter(QObject*, QEvent* event)

@@ -382,7 +382,7 @@ FocusScope {
         durationSeconds: started ? Player.lengthSeconds : 0
         onSubtitleDelayRequested: milliseconds => playerPreferences.stage("redesign-subtitle-delay", milliseconds)
         maximized: MainCtx.intfMainWindow.visibility === Window.Maximized
-        showWindowButtons: MainCtx.clientSideDecoration && !fullscreen
+        showWindowButtons: MainCtx.clientSideDecoration && !fullscreen && Qt.platform.os !== "osx"
         position: started ? Player.position : 0
         volume: Player.volume
         maxVolume: MainCtx.maxVolume / 100

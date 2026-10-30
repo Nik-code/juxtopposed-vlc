@@ -9,6 +9,7 @@ Item {
     required property Item headerHost
     required property Item footerHost
     required property var controls
+    property real leadingInset: 0
     property Component extraControlComponent
     property var extras: ({})
     readonly property var allControls: Object.assign({}, controls, extras)
@@ -120,7 +121,7 @@ Item {
         RowLayout {
             id: headerLeft
             objectName: "customHeaderLeft"
-            x: root.theme.dp(50)
+            x: root.leadingInset + root.theme.dp(50)
             anchors.verticalCenter: parent.verticalCenter
             spacing: 0
         }

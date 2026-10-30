@@ -66,6 +66,8 @@ FocusScope {
         }
     }
     property bool showWindowButtons: true
+    // Room for the native traffic lights, which are sized in points.
+    readonly property real windowButtonsInset: Qt.platform.os === "osx" && !root.fullscreen ? 72 : 0
     property bool libraryOpen: false
     property bool libraryExpanded: false
     property bool miniPlayerVisible: true
@@ -624,6 +626,7 @@ FocusScope {
         RowLayout {
             id: headerLeft
             anchors.left: parent.left
+            anchors.leftMargin: root.windowButtonsInset
             anchors.verticalCenter: parent.verticalCenter
             spacing: 0
             ChromeButton {
@@ -694,7 +697,7 @@ FocusScope {
             readonly property bool inHeader: parent === header || !!parent && parent.objectName.startsWith("customHeader")
             visible: inHeader || root.width > theme.dp(1200)
             anchors.centerIn: parent === header ? header : undefined
-            width: parent === header ? Math.max(0, header.width - Math.max(headerLeft.width,
+            width: parent === header ? Math.max(0, header.width - Math.max(headerLeft.x + headerLeft.width,
                 windowControls.width - (closeButton.flushToCorner ? theme.dp(6) : 0)) * 2 - theme.dp(32)) : implicitWidth
             implicitWidth: Math.min(theme.dp(220), titleLabel.implicitWidth - titleLabel.leftPadding + theme.dp(14))
             implicitHeight: theme.dp(36)
@@ -752,6 +755,7 @@ FocusScope {
             ChromeButton {
                 id: fullscreenButton
                 anchors.verticalCenter: parent === windowControls ? parent.verticalCenter : undefined
+                visible: Qt.platform.os !== "osx" || root.fullscreen // The green traffic light covers windowed mode.
                 objectName: "fullscreenButton"
                 scaleFactor: root.scaleFactor; lightTheme: root.lightTheme; accentColor: root.accentColor
                 iconName: root.fullscreen ? "fullscreen-active" : "fullscreen"; text: root.fullscreen ? qsTr("Exit fullscreen") : qsTr("Fullscreen")
@@ -1081,6 +1085,7 @@ FocusScope {
                 onTriggered: anchor => root.customActionRequested(controlId, anchor)
             }
         }
+        leadingInset: root.windowButtonsInset
         controls: ({menu: mainMenuButton, library: libraryToggleButton, "divider:1": headerDivider, folder: mediaFolderButton,
             title: titleControl, minimize: minimizeButton, maximize: maximizeButton, fullscreen: fullscreenButton, close: closeButton,
             previous: previousButton, play: playButton, next: nextButton, timeline: timelineControl,

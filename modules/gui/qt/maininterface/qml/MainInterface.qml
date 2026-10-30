@@ -84,7 +84,7 @@ Item {
         onLoaded: item.videoBackdropContent = dialogBackdrop
     }
 
-    property bool _extendedFrameVisible: MainCtx.windowSuportExtendedFrame
+    property bool _extendedFrameVisible: Qt.platform.os !== "osx" && MainCtx.windowSuportExtendedFrame
                                       && MainCtx.clientSideDecoration
                                       && (MainCtx.intfMainWindow.visibility === Window.Windowed)
 
@@ -379,7 +379,7 @@ Item {
         Loader {
             active: {
                 const windowVisibility = MainCtx.intfMainWindow.visibility
-                return MainCtx.clientSideDecoration && !MainCtx.platformHandlesResizeWithCSD()
+                return Qt.platform.os !== "osx" && MainCtx.clientSideDecoration && !MainCtx.platformHandlesResizeWithCSD()
                         && (windowVisibility !== Window.Maximized)
                         && (windowVisibility !== Window.FullScreen)
 

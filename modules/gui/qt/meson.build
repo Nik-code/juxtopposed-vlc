@@ -630,6 +630,14 @@ qt_plugin_sources = files(
     'widgets/native/doubleclickignoringitem.hpp',
 )
 
+if host_system == 'darwin'
+    qt_plugin_sources += files(
+        'maininterface/macos_window.mm',
+        'maininterface/macos_window.hpp',
+    )
+    qt_extra_deps += cocoa_dep
+endif
+
 if host_system == 'windows'
     qt_plugin_sources += files(
         'maininterface/mainctx_win32.cpp',
@@ -1533,6 +1541,7 @@ if qt6_dep.found()
         'include_directories' : qt_include_dir,
         'c_args' : qt_extra_flags,
         'cpp_args' : [qt_extra_flags, qt_cppargs],
+        'objcpp_args' : [qt_extra_flags, qt_cppargs],
         'link_args' : qt_link_args,
         'link_with' : qmllibs,
         'plugin_dir' : 'gui',
