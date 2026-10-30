@@ -1,11 +1,25 @@
-# VLC media player
+# VLC new
 
-This fork adapts [Juxtopposed’s VLC redesign](https://www.figma.com/community/file/1691465999134370980/vlc-redesign)
-for VLC’s native interface. The interface and settings workflow are in active development.
-See the [Releases page](https://github.com/dsojevic/juxtopposed-vlc/releases) for available builds.
-Release tooling and the `4.0.0-beta.N` version scheme are documented in [doc/RELEASING.md](doc/RELEASING.md).
+VLC new is a macOS-focused fork of [dsojevic/juxtopposed-vlc](https://github.com/dsojevic/juxtopposed-vlc),
+which adapts [Juxtopposed’s VLC redesign](https://www.figma.com/community/file/1691465999134370980/vlc-redesign)
+for VLC’s native interface. It is based on that project’s `4.0.0-beta.5` release.
+
+What this fork changes:
+
+- **Oat and Sumi:** warm light and dark themes with an Auto option and atomic orange as the only accent.
+- **A new logo:** a flat cone on an ink tile.
+- **A native Mac window:** rounded corners, traffic lights and edge resizing from AppKit.
+- **Faster on Mac:** the interface renders with Metal instead of the CPU, and a plugin cache cuts startup time.
+- **Open With:** files opened from Finder now play at launch, and the Terminal keeps working.
+- **Crash fixes:** visualizers no longer crash over video, and C++ exceptions inside plugins reach their handlers.
+
+To build the app on a Mac with Homebrew and Xcode, run `extras/package/release/macos/build.sh`. The result is
+`build-release-output/macos-arm64/VLC new.app`.
+The app is ad-hoc signed, not notarized.
+
+Release tooling is documented in [doc/RELEASING.md](doc/RELEASING.md).
 For building on Linux from source, see [doc/BUILD-linux.md](doc/BUILD-linux.md).
-For building on macOS from source, see [doc/BUILD-macos.md](doc/BUILD-macos.md).
+For a development build on macOS, see [doc/BUILD-macos.md](doc/BUILD-macos.md).
 
 ![Simple player with the pixel-cat video](doc/images/redesign/player.png)
 
