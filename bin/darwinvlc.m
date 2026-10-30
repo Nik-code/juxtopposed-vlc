@@ -287,6 +287,8 @@ int main(int i_argc, const char *ppsz_argv[])
             BOOL rightToLeft = [NSLocale characterDirectionForLanguage:language] == NSLocaleLanguageDirectionRightToLeft;
             arguments[@"NSForceRightToLeftWritingDirection"] = @(rightToLeft);
             arguments[@"AppleTextDirection"] = @(rightToLeft);
+            /* AppKit would otherwise open "-I qt" as a file named qt. */
+            arguments[@"NSTreatUnknownArgumentsAsOpen"] = @"NO";
             [defaults setVolatileDomain:arguments forName:NSArgumentDomain];
         });
 

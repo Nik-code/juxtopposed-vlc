@@ -52,6 +52,7 @@ extern "C" char **environ;
 #endif
 
 #include <QApplication>
+#include <QFileOpenEvent>
 #include <QFontDatabase>
 #include <QDate>
 #include <QMutex>
@@ -610,9 +611,11 @@ static int OpenInternal( qt_intf_t *p_intf )
         return VLC_EGENERIC;
 #endif
 
-#if (_POSIX_SPAWN >= 0) && (!defined(__APPLE__) || TARGET_OS_OSX)
+#if (_POSIX_SPAWN >= 0) && !defined(__APPLE__)
     /* Check if QApplication works */
-    /* Note: Disabled on iOS/tvOS/visionOS as process spawning is not allowed */
+    /* Note: Disabled on Apple platforms. iOS/tvOS/visionOS can not spawn, and on
+     * macOS the helper registers with LaunchServices before this process does,
+     * so it would receive the document events of "Open With" and then exit. */
     char *path = config_GetSysPath(VLC_PKG_LIBEXEC_DIR, "vlc-qt-check");
     if (unlikely(path == NULL))
         return VLC_ENOMEM;
@@ -957,6 +960,45 @@ static void *Thread( void *obj )
     /* Start the QApplication here */
     QApplication app( argc, argv );
     app.setProperty("initialStyle", app.style()->name());
+
+#ifdef Q_OS_MACOS
+    /* Finder delivers opened media to the application as QFileOpenEvent,
+     * which can arrive before the playlist exists. */
+    class FileOpenFilter : public QObject
+    {
+    public:
+        FileOpenFilter(qt_intf_t *intf, QObject *parent) : QObject(parent), m_intf(intf) {}
+
+        void setPlaylist(vlc::playlist::PlaylistController *playlist)
+        {
+            m_playlist = playlist;
+            if (!m_pending.isEmpty())
+                m_playlist->append(m_pending, true);
+            m_pending.clear();
+        }
+
+        bool eventFilter(QObject *, QEvent *event) override
+        {
+            if (event->type() != QEvent::FileOpen)
+                return false;
+            const auto *open = static_cast<QFileOpenEvent *>(event);
+            const QUrl url = open->url().isEmpty() ? QUrl::fromLocalFile(open->file()) : open->url();
+            msg_Dbg(m_intf, "system file open: %s", qtu(url.toString()));
+            if (m_playlist)
+                m_playlist->append(QVariantList{QVariant(url)}, true);
+            else
+                m_pending.append(QVariant(url));
+            return true;
+        }
+
+    private:
+        qt_intf_t *m_intf;
+        QPointer<vlc::playlist::PlaylistController> m_playlist;
+        QVariantList m_pending;
+    };
+    auto *fileOpenFilter = new FileOpenFilter(p_intf, &app);
+    app.installEventFilter(fileOpenFilter);
+#endif
 
     // Use the Figma design's font on every platform, including machines where
     // Inter is not installed. Preserve system fallback for other scripts.
@@ -1368,6 +1410,10 @@ static void *Thread( void *obj )
     DialogsProvider::getInstance( p_intf );
     p_intf->p_mainPlayerController = new PlayerController(p_intf);
     p_intf->p_mainPlaylistController = new vlc::playlist::PlaylistController(p_intf->p_playlist);
+
+#ifdef Q_OS_MACOS
+    fileOpenFilter->setPlaylist(p_intf->p_mainPlaylistController);
+#endif
 
     std::optional playlistModelRecoveryAgent = std::unique_ptr<ModelRecoveryAgent>();
     QMetaObject::invokeMethod(&app, [&playlistModelRecoveryAgent, settings = QPointer(p_intf->mainSettings), mpc = QPointer(p_intf->p_mainPlaylistController)]() {

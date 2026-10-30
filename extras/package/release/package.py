@@ -118,7 +118,14 @@ def macos(stage, output, tag, commit, reuse_qt=False):
                 CFBundleVersion=bundle_version(tag),
                 CFBundleShortVersionString=tag.split('-')[0], NSHighResolutionCapable=True,
                 NSMicrophoneUsageDescription='VLC can play and record audio from input devices.',
-                NSCameraUsageDescription='VLC can play and record video from input devices.')
+                NSCameraUsageDescription='VLC can play and record video from input devices.',
+                CFBundleDocumentTypes=[
+                    dict(CFBundleTypeName='Media', CFBundleTypeRole='Viewer', LSHandlerRank='Alternate',
+                         LSItemContentTypes=['public.movie', 'public.audio', 'public.audiovisual-content']),
+                    dict(CFBundleTypeName='Media file', CFBundleTypeRole='Viewer', LSHandlerRank='Alternate',
+                         CFBundleTypeExtensions=['mkv', 'webm', 'avi', 'mov', 'mp4', 'm4v', 'mpg', 'mpeg', 'ts',
+                                                 'm2ts', 'flv', 'wmv', 'ogv', 'mp3', 'flac', 'ogg', 'opus',
+                                                 'wav', 'm4a', 'aac', 'm3u', 'm3u8', 'pls', 'xspf'])])
     with (contents / 'Info.plist').open('wb') as stream:
         plistlib.dump(info, stream)
     deploy = qt / 'bin/macdeployqt'
