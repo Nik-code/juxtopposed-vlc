@@ -21,6 +21,8 @@ ColumnLayout {
     property bool waveformAvailable: true
     property string waveformState: "off"
     property var visualizationModel
+    // A visualization has no surface to draw on while a video keeps the picture.
+    property bool hasVideoTrack: false
     readonly property var sleepChoices: [
         {label: qsTr("Off"), value: 0}, {label: qsTr("15 minutes"), value: 15},
         {label: qsTr("30 minutes"), value: 30}, {label: qsTr("60 minutes"), value: 60},
@@ -110,8 +112,11 @@ ColumnLayout {
         for (let i = 0; i < visualizations.count; ++i) {
             const entry = visualizations.objectAt(i)
             if (!entry) continue
+            if (root.hasVideoTrack && i > 0) continue
             const value = root.visualizationModel && typeof root.visualizationModel.choiceValue === "function"
                 ? String(root.visualizationModel.choiceValue(i)) : entry.display === "Disable" ? "" : entry.display.toLowerCase()
+            // macOS has no OpenGL provider for this window type.
+            if (Qt.platform.os === "osx" && value === "glspectrum") continue
             options.push({label: labels[value] || entry.display, iconName: icons[value] || "", nativeIndex: i,
                 checked: entry.checked, enabled: true, value: value})
         }

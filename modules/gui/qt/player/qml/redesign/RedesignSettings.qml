@@ -103,6 +103,7 @@ C.Pane {
                     playbackRate: Player.rate; rateAvailable: Player.ratechangable
                     reversed: Player.rate < 0; reverseAvailable: Player.rewindable && Player.ratechangable
                     visualizationModel: Player.audioVisualization
+                    hasVideoTrack: Player.videoTracks.count > 0
                     showWaveform: Player.audioWaveformEnabled
                     waveformState: Player.audioWaveformState
                     waveformAvailable: String(Player.url).startsWith("file:") && Player.lengthSeconds > 0

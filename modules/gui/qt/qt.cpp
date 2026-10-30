@@ -1716,10 +1716,51 @@ static void WindowCloseCb( vlc_window_t * )
 /**
  * Video output window provider
  */
+#ifdef Q_OS_MAC
+static bool isVisualizationOverVideo( vlc_window_t *p_wnd )
+{
+    bool visualization = false;
+    for (vlc_object_t *obj = VLC_OBJECT(p_wnd); obj; obj = vlc_object_parent(obj))
+    {
+        vlc_value_t value;
+        if (var_GetChecked(obj, "video-is-visualization", VLC_VAR_BOOL, &value) == VLC_SUCCESS)
+        {
+            visualization = value.b_bool;
+            break;
+        }
+    }
+    if (!visualization)
+        return false;
+
+    vlc_playlist_t *playlist = nullptr;
+    {
+        vlc::threads::mutex_locker locker(lock);
+        if (g_qtIntf)
+            playlist = g_qtIntf->p_playlist;
+    }
+    if (!playlist)
+        return false;
+
+    vlc_player_t *player = vlc_playlist_GetPlayer(playlist);
+    vlc_player_Lock(player);
+    const bool hasVideo = vlc_player_GetVideoTrackCount(player) > 0;
+    vlc_player_Unlock(player);
+    return hasVideo;
+}
+#endif
+
 static int WindowOpen( vlc_window_t *p_wnd ) try
 {
     if( !var_InheritBool( p_wnd, "embedded-video" ) )
         return VLC_EGENERIC;
+
+#ifdef Q_OS_MAC
+    /* The compositor embeds one surface, and the picture of a video keeps it
+     * whichever decoder starts first. VLC_ETIMEOUT ends the probe, so that the
+     * visualization is skipped instead of opening a fallback window. */
+    if( isVisualizationOverVideo( p_wnd ) )
+        return VLC_ETIMEOUT;
+#endif
 
     qt_intf_t *p_intf = nullptr;
     //mutex scope

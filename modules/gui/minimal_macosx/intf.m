@@ -154,7 +154,10 @@ static void WindowSetState(vlc_window_t *p_wnd, unsigned state)
 {
     NSWindow* o_window = [(__bridge id)p_wnd->handle.nsobject window];
 
-    [o_window setLevel:state];
+    /* AppKit traps when a window is changed off the main thread. */
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [o_window setLevel:state];
+    });
 }
 
 static void WindowUnsetFullscreen(vlc_window_t *p_wnd)
