@@ -40,7 +40,7 @@ def dependencies(binary):
     return re.findall(r'cmd LC_(?:LOAD|LOAD_WEAK|REEXPORT|LOAD_UPWARD)_DYLIB\n\s*cmdsize \d+\n\s*name (.*?) \(offset', commands)
 
 
-def sign_macos_adhoc(app, all_binaries):
+def sign_macos_adhoc(app, all_binaries, before_seal=None):
     """Seal nested code before its parent, without certificates or a timestamp service."""
     bundles = {app}
     for path in app.rglob('*'):
@@ -69,6 +69,8 @@ def sign_macos_adhoc(app, all_binaries):
     targets = code_bundles | {p for p in all_binaries if p.resolve() not in main_executables}
     targets.add(app)
     for target in sorted(targets, key=lambda p: (-len(p.parts), str(p))):
+        if target == app and before_seal:
+            before_seal()
         subprocess.run(['codesign', '--force', '--sign', '-', '--timestamp=none',
                         '--verbose=2', str(target)], check=True)
     # Diagnostics go to the build log. A malformed ad-hoc signature can prevent
@@ -250,7 +252,15 @@ def macos(stage, output, tag, commit, reuse_qt=False):
     # Finish all bundle mutations before signing and verifying the final app.
     with (contents / 'Info.plist').open('wb') as stream:
         plistlib.dump(info, stream)
-    sign_macos_adhoc(app, all_binaries)
+    def write_plugin_cache():
+        # The cache records each plugin's signed size and time, and saves
+        # loading all of them on every launch.
+        plugins = frameworks / 'plugins'
+        subprocess.run([str(binaries / 'vlc-cache-gen'), str(plugins)], check=True)
+        # Everything under Frameworks has to be signed, including data.
+        subprocess.run(['codesign', '--force', '--sign', '-', '--timestamp=none',
+                        str(plugins / 'plugins.dat')], check=True)
+    sign_macos_adhoc(app, all_binaries, before_seal=write_plugin_cache)
     (output / f'macos-{arch}-build.json').write_text(json.dumps(dict(
         tag=tag, version=tag, channel=validate_tag(tag)['channel'], platform='macos', source_commit=commit,
         architecture=arch, minimum_macos=minimum, qt=run(qt / 'bin/qmake', '-query', 'QT_VERSION'),
