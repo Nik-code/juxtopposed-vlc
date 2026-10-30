@@ -71,6 +71,9 @@ extern "C" char **environ;
 #include <QtGui/private/qrhi_p.h>
 #include <QtGui/private/qrhigles2_p.h> // for `QRhiGles2InitParams`
 #endif
+#if defined(RHI_HEADER_AVAILABLE) && defined(__APPLE__)
+#include <rhi/qrhi_platform.h> // for `QRhiMetalInitParams`
+#endif
 #ifdef RHI_HEADER_AVAILABLE
 #include <QOffscreenSurface>
 #include <QThreadPool>
@@ -1203,6 +1206,14 @@ static void *Thread( void *obj )
         }
 #endif
 
+#if defined(__APPLE__)
+        {
+            QRhiMetalInitParams params;
+            if (QRhi::probe(QRhi::Metal, &params))
+                return {QSGRendererInterface::Metal, false};
+        }
+#endif
+
         if (const std::optional<QSurfaceFormat> format = createCompatibleOpenGLFormat())
         {
             QRhiGles2InitParams params;
@@ -1288,7 +1299,12 @@ static void *Thread( void *obj )
             qputenv("QSG_RHI_PREFER_SOFTWARE_RENDERER", QByteArrayLiteral("1"));
         };
 
-        const QVariant graphicsApiValue = p_intf->mainSettings->value(graphicsApiKey);
+        QVariant graphicsApiValue = p_intf->mainSettings->value(graphicsApiKey);
+#if defined(__APPLE__)
+        // Earlier builds never probed Metal and cached the software fallback.
+        if (graphicsApiValue.toInt() == QSGRendererInterface::Software)
+            graphicsApiValue.clear();
+#endif
         // settings value can be string (ini file), do not use `typeId()`:
         if (graphicsApiValue.isValid() && Q_LIKELY(graphicsApiValue.canConvert<int>()))
         {
