@@ -2366,8 +2366,11 @@ void PlayerController::jumpToPos( double new_pos )
                     }
                 }
                 const auto lastFrame = std::max(vlc_tick_t(0), length - frame);
-                vlc_player_SetTime(d->m_player,
-                    std::min(vlc_tick_t(length * new_pos), lastFrame));
+                /* Seek to the nearest key frame while the pointer moves, so
+                 * the picture follows it. The release commits precisely. */
+                vlc_player_SeekByTime(d->m_player,
+                    std::min(vlc_tick_t(length * new_pos), lastFrame),
+                    VLC_PLAYER_SEEK_FAST, VLC_PLAYER_WHENCE_ABSOLUTE);
             }
             else
                 vlc_player_SetPosition( d->m_player, new_pos );
