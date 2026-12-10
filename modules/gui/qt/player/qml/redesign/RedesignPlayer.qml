@@ -12,6 +12,9 @@ import VLC.Widgets as Widgets
 
 FocusScope {
     id: rootPlayer
+    // The view loader gives its focus to this scope. Without it, key presses
+    // stop at the loader until a click moves the focus inside.
+    focus: true
     property var pagePrefix: []
     readonly property real positionSliderY: view.positionSliderY
     readonly property ColorContext colorContext: ColorContext { palette: VLCStyle.palette; colorSet: ColorContext.Window }

@@ -25,6 +25,10 @@
 
 #include <vlc_window.h>
 
+#ifdef Q_OS_MACOS
+#include "maininterface/macos_window.hpp"
+#endif
+
 #ifdef __APPLE__
 #include <objc/runtime.h>
 #include <objc/message.h>
@@ -135,6 +139,10 @@ bool CompositorPlatform::makeMainInterface(MainCtx *mainCtx, std::function<void 
     m_quickWindow->setVisible(true);
 
     m_quickWindow->raise(); // Make sure quick window is above the video window.
+
+#ifdef Q_OS_MACOS
+    macosKeepKeyboardFocus(m_quickWindow);
+#endif
 
     return ret;
 }

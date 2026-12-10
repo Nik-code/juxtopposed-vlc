@@ -8,4 +8,9 @@ class QWindow;
  * traffic lights) while the interface draws across the whole window. */
 void macosSetupWindowChrome(QWindow *window);
 
+/* Sends the key presses of the main window to the interface, whichever native
+ * view holds the keyboard focus. The video view and the window itself can
+ * take it, and neither has hotkeys. */
+void macosKeepKeyboardFocus(QWindow *interfaceWindow);
+
 #endif

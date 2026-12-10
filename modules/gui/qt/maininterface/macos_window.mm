@@ -19,3 +19,21 @@ void macosSetupWindowChrome(QWindow *window)
     nsWindow.tabbingMode = NSWindowTabbingModeDisallowed;
     nsWindow.collectionBehavior |= NSWindowCollectionBehaviorFullScreenPrimary;
 }
+
+void macosKeepKeyboardFocus(QWindow *interfaceWindow)
+{
+    NSView *view = reinterpret_cast<NSView *>(interfaceWindow->winId());
+    if (!view)
+        return;
+
+    // The monitor lives as long as the application, like the main window.
+    // Once the view leaves its window, the monitor does nothing.
+    [NSEvent addLocalMonitorForEventsMatchingMask:NSEventMaskKeyDown
+                                          handler:^NSEvent *(NSEvent *event) {
+        NSWindow *window = view.window;
+        if (window && event.window == window && window.attachedSheet == nil
+            && window.firstResponder != view)
+            [window makeFirstResponder:view];
+        return event;
+    }];
+}
